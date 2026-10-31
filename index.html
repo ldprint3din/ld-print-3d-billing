@@ -2213,7 +2213,9 @@ function openFullJobForm(pfId, invId){
     ${primary.internalNote ? `<div style="margin-top:6px;"><b>Internal note:</b> ${escapeHtml(primary.internalNote)}</div>` : ''}
     ${primary.paymentTerms ? `<div style="margin-top:4px;"><b>Payment terms:</b> ${escapeHtml(primary.paymentTerms)}</div>` : ''}
     ${primary.dispatchMode ? `<div style="margin-top:4px;"><b>Dispatch mode:</b> ${escapeHtml(primary.dispatchMode)}</div>` : ''}
-    ${inv ? `<div style="margin-top:8px;"><b>Payment:</b> ${paid>0?`Paid ${inr(paid)} of ${inr(inv.grandTotal)} — `:''}${balance<=0?'Fully paid':`Balance due ${inr(balance)}`}</div>` : `<div style="margin-top:8px;color:var(--text-dim);">No invoice raised yet.</div>`}
+    ${stage === 'cancelled'
+      ? `<div style="margin-top:8px;"><b>Payment:</b> Cancelled${paid>0?` — ${inr(paid)} was received (check whether a refund is due)`:''}</div>`
+      : inv ? `<div style="margin-top:8px;"><b>Payment:</b> ${paid>0?`Paid ${inr(paid)} of ${inr(inv.grandTotal)} — `:''}${balance<=0?'Fully paid':`Balance due ${inr(balance)}`}</div>` : `<div style="margin-top:8px;color:var(--text-dim);">No invoice raised yet.</div>`}
     ${section('Proforma', pf)}
     ${section('Invoice', inv)}
   `;
@@ -2307,6 +2309,12 @@ function renderTransactions(){
     } else {
       moneyHtml = inr(job.proforma.grandTotal);
       payHtml = `<span class="status-pill status-estimate">Not Invoiced</span>`;
+    }
+    // A cancelled order has nothing left to collect, so don't show Due / Not Invoiced.
+    // If money was already received, show it so a refund isn't forgotten.
+    if(stage === 'cancelled'){
+      const paidSoFar = job.invoice ? (job.invoice.advance||0) + (job.invoice.internalPaid||0) : 0;
+      payHtml = `<span class="status-pill status-cancelled">Cancelled${paidSoFar>0 ? ' · ' + inr(paidSoFar) + ' received' : ''}</span>`;
     }
 
     const actionsHtml = `<div class="row-actions">
