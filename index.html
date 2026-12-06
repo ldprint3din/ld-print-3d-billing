@@ -984,11 +984,23 @@ tbody tr:last-child td{border-bottom:none;}
 <!-- Used only for Download PDF / Share (attach file) — loaded from cdnjs. If unavailable (offline / blocked), those two buttons will show an error but everything else in the app still works normally. -->
 <script src="./LD PRINT 3D — Cost Calculator &amp; Billing_files/html2canvas.min.js.download"></script>
 <script src="./LD PRINT 3D — Cost Calculator &amp; Billing_files/jspdf.umd.min.js.download"></script>
-<!-- Firebase (compat build) — used only for optional cross-device Cloud Sync. If this fails to
-     load (offline / blocked), cloud sync is simply unavailable and everything else still works. -->
-<script src="./LD PRINT 3D — Cost Calculator &amp; Billing_files/firebase-app-compat.js.download"></script>
-<script src="./LD PRINT 3D — Cost Calculator &amp; Billing_files/firebase-firestore-compat.js.download"></script>
-<script src="./LD PRINT 3D — Cost Calculator &amp; Billing_files/firebase-auth-compat.js.download"></script>
+<script>
+/* Fallback: if the saved local copies are missing, load PDF libraries online. */
+if(!window.html2canvas){ document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"><\/script>'); }
+if(!window.jspdf){ document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"><\/script>'); }
+</script>
+<!-- Firebase (compat build) — cloud sync. Loaded online first, then from the local folder as a fallback. -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+/* Fallback: if the online copy could not load, try the saved local copies next to this file. */
+if(!window.firebase){
+  ['app','firestore','auth'].forEach(function(n){
+    document.write('<script src="./LD PRINT 3D \u2014 Cost Calculator &amp; Billing_files/firebase-'+n+'-compat.js.download"><\/script>');
+  });
+}
+</script>
 
 <!-- ===================== LOGIN SCREEN ===================== -->
 <div id="loginScreen" style="min-height: 100vh; display: none; align-items: center; justify-content: center; padding: 20px;">
