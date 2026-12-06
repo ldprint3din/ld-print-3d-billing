@@ -1,10 +1,560 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
+<!-- saved from url=(0050)https://ldprint3din.github.io/ld-print-3d-billing/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LD PRINT 3D — Cost Calculator &amp; Billing</title>
-<style>
+<style type="text/css">:root, :host {
+  --fa-font-solid: normal 900 1em/1 "Font Awesome 7 Free";
+  --fa-font-regular: normal 400 1em/1 "Font Awesome 7 Free";
+  --fa-font-light: normal 300 1em/1 "Font Awesome 7 Pro";
+  --fa-font-thin: normal 100 1em/1 "Font Awesome 7 Pro";
+  --fa-font-duotone: normal 900 1em/1 "Font Awesome 7 Duotone";
+  --fa-font-duotone-regular: normal 400 1em/1 "Font Awesome 7 Duotone";
+  --fa-font-duotone-light: normal 300 1em/1 "Font Awesome 7 Duotone";
+  --fa-font-duotone-thin: normal 100 1em/1 "Font Awesome 7 Duotone";
+  --fa-font-brands: normal 400 1em/1 "Font Awesome 7 Brands";
+  --fa-font-sharp-solid: normal 900 1em/1 "Font Awesome 7 Sharp";
+  --fa-font-sharp-regular: normal 400 1em/1 "Font Awesome 7 Sharp";
+  --fa-font-sharp-light: normal 300 1em/1 "Font Awesome 7 Sharp";
+  --fa-font-sharp-thin: normal 100 1em/1 "Font Awesome 7 Sharp";
+  --fa-font-sharp-duotone-solid: normal 900 1em/1 "Font Awesome 7 Sharp Duotone";
+  --fa-font-sharp-duotone-regular: normal 400 1em/1 "Font Awesome 7 Sharp Duotone";
+  --fa-font-sharp-duotone-light: normal 300 1em/1 "Font Awesome 7 Sharp Duotone";
+  --fa-font-sharp-duotone-thin: normal 100 1em/1 "Font Awesome 7 Sharp Duotone";
+  --fa-font-slab-regular: normal 400 1em/1 "Font Awesome 7 Slab";
+  --fa-font-slab-press-regular: normal 400 1em/1 "Font Awesome 7 Slab Press";
+  --fa-font-whiteboard-semibold: normal 600 1em/1 "Font Awesome 7 Whiteboard";
+  --fa-font-thumbprint-light: normal 300 1em/1 "Font Awesome 7 Thumbprint";
+  --fa-font-notdog-solid: normal 900 1em/1 "Font Awesome 7 Notdog";
+  --fa-font-notdog-duo-solid: normal 900 1em/1 "Font Awesome 7 Notdog Duo";
+  --fa-font-etch-solid: normal 900 1em/1 "Font Awesome 7 Etch";
+  --fa-font-jelly-regular: normal 400 1em/1 "Font Awesome 7 Jelly";
+  --fa-font-jelly-fill-regular: normal 400 1em/1 "Font Awesome 7 Jelly Fill";
+  --fa-font-jelly-duo-regular: normal 400 1em/1 "Font Awesome 7 Jelly Duo";
+  --fa-font-chisel-regular: normal 400 1em/1 "Font Awesome 7 Chisel";
+  --fa-font-utility-semibold: normal 600 1em/1 "Font Awesome 7 Utility";
+  --fa-font-utility-duo-semibold: normal 600 1em/1 "Font Awesome 7 Utility Duo";
+  --fa-font-utility-fill-semibold: normal 600 1em/1 "Font Awesome 7 Utility Fill";
+}
+
+.svg-inline--fa {
+  box-sizing: content-box;
+  display: var(--fa-display, inline-block);
+  height: 1em;
+  overflow: visible;
+  vertical-align: -0.125em;
+  width: var(--fa-width, 1.25em);
+}
+.svg-inline--fa.fa-2xs {
+  vertical-align: 0.1em;
+}
+.svg-inline--fa.fa-xs {
+  vertical-align: 0em;
+}
+.svg-inline--fa.fa-sm {
+  vertical-align: -0.0714285714em;
+}
+.svg-inline--fa.fa-lg {
+  vertical-align: -0.2em;
+}
+.svg-inline--fa.fa-xl {
+  vertical-align: -0.25em;
+}
+.svg-inline--fa.fa-2xl {
+  vertical-align: -0.3125em;
+}
+.svg-inline--fa.fa-pull-left,
+.svg-inline--fa .fa-pull-start {
+  float: inline-start;
+  margin-inline-end: var(--fa-pull-margin, 0.3em);
+}
+.svg-inline--fa.fa-pull-right,
+.svg-inline--fa .fa-pull-end {
+  float: inline-end;
+  margin-inline-start: var(--fa-pull-margin, 0.3em);
+}
+.svg-inline--fa.fa-li {
+  width: var(--fa-li-width, 2em);
+  inset-inline-start: calc(-1 * var(--fa-li-width, 2em));
+  inset-block-start: 0.25em; /* syncing vertical alignment with Web Font rendering */
+}
+
+.fa-layers-counter, .fa-layers-text {
+  display: inline-block;
+  position: absolute;
+  text-align: center;
+}
+
+.fa-layers {
+  display: inline-block;
+  height: 1em;
+  position: relative;
+  text-align: center;
+  vertical-align: -0.125em;
+  width: var(--fa-width, 1.25em);
+}
+.fa-layers .svg-inline--fa {
+  inset: 0;
+  margin: auto;
+  position: absolute;
+  transform-origin: center center;
+}
+
+.fa-layers-text {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  transform-origin: center center;
+}
+
+.fa-layers-counter {
+  background-color: var(--fa-counter-background-color, #ff253a);
+  border-radius: var(--fa-counter-border-radius, 1em);
+  box-sizing: border-box;
+  color: var(--fa-inverse, #fff);
+  line-height: var(--fa-counter-line-height, 1);
+  max-width: var(--fa-counter-max-width, 5em);
+  min-width: var(--fa-counter-min-width, 1.5em);
+  overflow: hidden;
+  padding: var(--fa-counter-padding, 0.25em 0.5em);
+  right: var(--fa-right, 0);
+  text-overflow: ellipsis;
+  top: var(--fa-top, 0);
+  transform: scale(var(--fa-counter-scale, 0.25));
+  transform-origin: top right;
+}
+
+.fa-layers-bottom-right {
+  bottom: var(--fa-bottom, 0);
+  right: var(--fa-right, 0);
+  top: auto;
+  transform: scale(var(--fa-layers-scale, 0.25));
+  transform-origin: bottom right;
+}
+
+.fa-layers-bottom-left {
+  bottom: var(--fa-bottom, 0);
+  left: var(--fa-left, 0);
+  right: auto;
+  top: auto;
+  transform: scale(var(--fa-layers-scale, 0.25));
+  transform-origin: bottom left;
+}
+
+.fa-layers-top-right {
+  top: var(--fa-top, 0);
+  right: var(--fa-right, 0);
+  transform: scale(var(--fa-layers-scale, 0.25));
+  transform-origin: top right;
+}
+
+.fa-layers-top-left {
+  left: var(--fa-left, 0);
+  right: auto;
+  top: var(--fa-top, 0);
+  transform: scale(var(--fa-layers-scale, 0.25));
+  transform-origin: top left;
+}
+
+.fa-1x {
+  font-size: 1em;
+}
+
+.fa-2x {
+  font-size: 2em;
+}
+
+.fa-3x {
+  font-size: 3em;
+}
+
+.fa-4x {
+  font-size: 4em;
+}
+
+.fa-5x {
+  font-size: 5em;
+}
+
+.fa-6x {
+  font-size: 6em;
+}
+
+.fa-7x {
+  font-size: 7em;
+}
+
+.fa-8x {
+  font-size: 8em;
+}
+
+.fa-9x {
+  font-size: 9em;
+}
+
+.fa-10x {
+  font-size: 10em;
+}
+
+.fa-2xs {
+  font-size: calc(10 / 16 * 1em); /* converts a 10px size into an em-based value that's relative to the scale's 16px base */
+  line-height: calc(1 / 10 * 1em); /* sets the line-height of the icon back to that of it's parent */
+  vertical-align: calc((6 / 10 - 0.375) * 1em); /* vertically centers the icon taking into account the surrounding text's descender */
+}
+
+.fa-xs {
+  font-size: calc(12 / 16 * 1em); /* converts a 12px size into an em-based value that's relative to the scale's 16px base */
+  line-height: calc(1 / 12 * 1em); /* sets the line-height of the icon back to that of it's parent */
+  vertical-align: calc((6 / 12 - 0.375) * 1em); /* vertically centers the icon taking into account the surrounding text's descender */
+}
+
+.fa-sm {
+  font-size: calc(14 / 16 * 1em); /* converts a 14px size into an em-based value that's relative to the scale's 16px base */
+  line-height: calc(1 / 14 * 1em); /* sets the line-height of the icon back to that of it's parent */
+  vertical-align: calc((6 / 14 - 0.375) * 1em); /* vertically centers the icon taking into account the surrounding text's descender */
+}
+
+.fa-lg {
+  font-size: calc(20 / 16 * 1em); /* converts a 20px size into an em-based value that's relative to the scale's 16px base */
+  line-height: calc(1 / 20 * 1em); /* sets the line-height of the icon back to that of it's parent */
+  vertical-align: calc((6 / 20 - 0.375) * 1em); /* vertically centers the icon taking into account the surrounding text's descender */
+}
+
+.fa-xl {
+  font-size: calc(24 / 16 * 1em); /* converts a 24px size into an em-based value that's relative to the scale's 16px base */
+  line-height: calc(1 / 24 * 1em); /* sets the line-height of the icon back to that of it's parent */
+  vertical-align: calc((6 / 24 - 0.375) * 1em); /* vertically centers the icon taking into account the surrounding text's descender */
+}
+
+.fa-2xl {
+  font-size: calc(32 / 16 * 1em); /* converts a 32px size into an em-based value that's relative to the scale's 16px base */
+  line-height: calc(1 / 32 * 1em); /* sets the line-height of the icon back to that of it's parent */
+  vertical-align: calc((6 / 32 - 0.375) * 1em); /* vertically centers the icon taking into account the surrounding text's descender */
+}
+
+.fa-width-auto {
+  --fa-width: auto;
+}
+
+.fa-fw,
+.fa-width-fixed {
+  --fa-width: 1.25em;
+}
+
+.fa-ul {
+  list-style-type: none;
+  margin-inline-start: var(--fa-li-margin, 2.5em);
+  padding-inline-start: 0;
+}
+.fa-ul > li {
+  position: relative;
+}
+
+.fa-li {
+  inset-inline-start: calc(-1 * var(--fa-li-width, 2em));
+  position: absolute;
+  text-align: center;
+  width: var(--fa-li-width, 2em);
+  line-height: inherit;
+}
+
+/* Heads Up: Bordered Icons will not be supported in the future!
+  - This feature will be deprecated in the next major release of Font Awesome (v8)!
+  - You may continue to use it in this version *v7), but it will not be supported in Font Awesome v8.
+*/
+/* Notes:
+* --@{v.$css-prefix}-border-width = 1/16 by default (to render as ~1px based on a 16px default font-size)
+* --@{v.$css-prefix}-border-padding =
+  ** 3/16 for vertical padding (to give ~2px of vertical whitespace around an icon considering it's vertical alignment)
+  ** 4/16 for horizontal padding (to give ~4px of horizontal whitespace around an icon)
+*/
+.fa-border {
+  border-color: var(--fa-border-color, #eee);
+  border-radius: var(--fa-border-radius, 0.1em);
+  border-style: var(--fa-border-style, solid);
+  border-width: var(--fa-border-width, 0.0625em);
+  box-sizing: var(--fa-border-box-sizing, content-box);
+  padding: var(--fa-border-padding, 0.1875em 0.25em);
+}
+
+.fa-pull-left,
+.fa-pull-start {
+  float: inline-start;
+  margin-inline-end: var(--fa-pull-margin, 0.3em);
+}
+
+.fa-pull-right,
+.fa-pull-end {
+  float: inline-end;
+  margin-inline-start: var(--fa-pull-margin, 0.3em);
+}
+
+.fa-beat {
+  animation-name: fa-beat;
+  animation-delay: var(--fa-animation-delay, 0s);
+  animation-direction: var(--fa-animation-direction, normal);
+  animation-duration: var(--fa-animation-duration, 1s);
+  animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  animation-timing-function: var(--fa-animation-timing, ease-in-out);
+}
+
+.fa-bounce {
+  animation-name: fa-bounce;
+  animation-delay: var(--fa-animation-delay, 0s);
+  animation-direction: var(--fa-animation-direction, normal);
+  animation-duration: var(--fa-animation-duration, 1s);
+  animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  animation-timing-function: var(--fa-animation-timing, cubic-bezier(0.28, 0.84, 0.42, 1));
+}
+
+.fa-fade {
+  animation-name: fa-fade;
+  animation-delay: var(--fa-animation-delay, 0s);
+  animation-direction: var(--fa-animation-direction, normal);
+  animation-duration: var(--fa-animation-duration, 1s);
+  animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  animation-timing-function: var(--fa-animation-timing, cubic-bezier(0.4, 0, 0.6, 1));
+}
+
+.fa-beat-fade {
+  animation-name: fa-beat-fade;
+  animation-delay: var(--fa-animation-delay, 0s);
+  animation-direction: var(--fa-animation-direction, normal);
+  animation-duration: var(--fa-animation-duration, 1s);
+  animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  animation-timing-function: var(--fa-animation-timing, cubic-bezier(0.4, 0, 0.6, 1));
+}
+
+.fa-flip {
+  animation-name: fa-flip;
+  animation-delay: var(--fa-animation-delay, 0s);
+  animation-direction: var(--fa-animation-direction, normal);
+  animation-duration: var(--fa-animation-duration, 1s);
+  animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  animation-timing-function: var(--fa-animation-timing, ease-in-out);
+}
+
+.fa-shake {
+  animation-name: fa-shake;
+  animation-delay: var(--fa-animation-delay, 0s);
+  animation-direction: var(--fa-animation-direction, normal);
+  animation-duration: var(--fa-animation-duration, 1s);
+  animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  animation-timing-function: var(--fa-animation-timing, linear);
+}
+
+.fa-spin {
+  animation-name: fa-spin;
+  animation-delay: var(--fa-animation-delay, 0s);
+  animation-direction: var(--fa-animation-direction, normal);
+  animation-duration: var(--fa-animation-duration, 2s);
+  animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  animation-timing-function: var(--fa-animation-timing, linear);
+}
+
+.fa-spin-reverse {
+  --fa-animation-direction: reverse;
+}
+
+.fa-pulse,
+.fa-spin-pulse {
+  animation-name: fa-spin;
+  animation-direction: var(--fa-animation-direction, normal);
+  animation-duration: var(--fa-animation-duration, 1s);
+  animation-iteration-count: var(--fa-animation-iteration-count, infinite);
+  animation-timing-function: var(--fa-animation-timing, steps(8));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fa-beat,
+  .fa-bounce,
+  .fa-fade,
+  .fa-beat-fade,
+  .fa-flip,
+  .fa-pulse,
+  .fa-shake,
+  .fa-spin,
+  .fa-spin-pulse {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@keyframes fa-beat {
+  0%, 90% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(var(--fa-beat-scale, 1.25));
+  }
+}
+@keyframes fa-bounce {
+  0% {
+    transform: scale(1, 1) translateY(0);
+  }
+  10% {
+    transform: scale(var(--fa-bounce-start-scale-x, 1.1), var(--fa-bounce-start-scale-y, 0.9)) translateY(0);
+  }
+  30% {
+    transform: scale(var(--fa-bounce-jump-scale-x, 0.9), var(--fa-bounce-jump-scale-y, 1.1)) translateY(var(--fa-bounce-height, -0.5em));
+  }
+  50% {
+    transform: scale(var(--fa-bounce-land-scale-x, 1.05), var(--fa-bounce-land-scale-y, 0.95)) translateY(0);
+  }
+  57% {
+    transform: scale(1, 1) translateY(var(--fa-bounce-rebound, -0.125em));
+  }
+  64% {
+    transform: scale(1, 1) translateY(0);
+  }
+  100% {
+    transform: scale(1, 1) translateY(0);
+  }
+}
+@keyframes fa-fade {
+  50% {
+    opacity: var(--fa-fade-opacity, 0.4);
+  }
+}
+@keyframes fa-beat-fade {
+  0%, 100% {
+    opacity: var(--fa-beat-fade-opacity, 0.4);
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(var(--fa-beat-fade-scale, 1.125));
+  }
+}
+@keyframes fa-flip {
+  50% {
+    transform: rotate3d(var(--fa-flip-x, 0), var(--fa-flip-y, 1), var(--fa-flip-z, 0), var(--fa-flip-angle, -180deg));
+  }
+}
+@keyframes fa-shake {
+  0% {
+    transform: rotate(-15deg);
+  }
+  4% {
+    transform: rotate(15deg);
+  }
+  8%, 24% {
+    transform: rotate(-18deg);
+  }
+  12%, 28% {
+    transform: rotate(18deg);
+  }
+  16% {
+    transform: rotate(-22deg);
+  }
+  20% {
+    transform: rotate(22deg);
+  }
+  32% {
+    transform: rotate(-12deg);
+  }
+  36% {
+    transform: rotate(12deg);
+  }
+  40%, 100% {
+    transform: rotate(0deg);
+  }
+}
+@keyframes fa-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+.fa-rotate-90 {
+  transform: rotate(90deg);
+}
+
+.fa-rotate-180 {
+  transform: rotate(180deg);
+}
+
+.fa-rotate-270 {
+  transform: rotate(270deg);
+}
+
+.fa-flip-horizontal {
+  transform: scale(-1, 1);
+}
+
+.fa-flip-vertical {
+  transform: scale(1, -1);
+}
+
+.fa-flip-both,
+.fa-flip-horizontal.fa-flip-vertical {
+  transform: scale(-1, -1);
+}
+
+.fa-rotate-by {
+  transform: rotate(var(--fa-rotate-angle, 0));
+}
+
+.svg-inline--fa .fa-primary {
+  fill: var(--fa-primary-color, currentColor);
+  opacity: var(--fa-primary-opacity, 1);
+}
+
+.svg-inline--fa .fa-secondary {
+  fill: var(--fa-secondary-color, currentColor);
+  opacity: var(--fa-secondary-opacity, 0.4);
+}
+
+.svg-inline--fa.fa-swap-opacity .fa-primary {
+  opacity: var(--fa-secondary-opacity, 0.4);
+}
+
+.svg-inline--fa.fa-swap-opacity .fa-secondary {
+  opacity: var(--fa-primary-opacity, 1);
+}
+
+.svg-inline--fa mask .fa-primary,
+.svg-inline--fa mask .fa-secondary {
+  fill: black;
+}
+
+.svg-inline--fa.fa-inverse {
+  fill: var(--fa-inverse, #fff);
+}
+
+.fa-stack {
+  display: inline-block;
+  height: 2em;
+  line-height: 2em;
+  position: relative;
+  vertical-align: middle;
+  width: 2.5em;
+}
+
+.fa-inverse {
+  color: var(--fa-inverse, #fff);
+}
+
+.svg-inline--fa.fa-stack-1x {
+  --fa-width: 1.25em;
+  height: 1em;
+  width: var(--fa-width);
+}
+.svg-inline--fa.fa-stack-2x {
+  --fa-width: 2.5em;
+  height: 2em;
+  width: var(--fa-width);
+}
+
+.fa-stack-1x,
+.fa-stack-2x {
+  inset: 0;
+  margin: auto;
+  position: absolute;
+  z-index: var(--fa-stack-z-index, auto);
+}</style><style>
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
 :root{
@@ -126,6 +676,10 @@ body{
 table{border-collapse:collapse;width:100%;table-layout:fixed;}
 /* Transactions table: size columns to their actual content, not an even split —
    you said horizontal scroll is fine, so it's allowed to grow past the screen width. */
+.tx-sep td{background:#E0A43A22;color:#E0A43A;font-size:12px;font-weight:600;padding:8px 12px;border-top:2px solid #E0A43A;text-align:left;}
+.tx-sep-end td{padding:0;height:0;border-bottom:2px solid #E0A43A;}
+.tx-dup-row td{background:#E0A43A0d;}
+.dup-badge{margin-top:4px;font-size:10.5px;color:#E0A43A;font-weight:600;}
 .tx-table{table-layout:auto;width:auto;min-width:100%;}
 .tx-table th,.tx-table td{white-space:nowrap;}
 .tx-table td.al input{white-space:normal;}
@@ -425,33 +979,33 @@ tbody tr:last-child td{border-bottom:none;}
   div[style*="display:grid;grid-template-columns:1fr 1fr"]{grid-template-columns:1fr !important;}
 }
 </style>
-</head>
-<body>
+<style type="text/css" id="mytempCss">._8mqQwQ { display: none; } ._1TWLMK.icF5zO { opacity: 0.01; }</style></head>
+<body data-new-gr-c-s-check-loaded="14.1353.0" data-gr-ext-installed="">
 <!-- Used only for Download PDF / Share (attach file) — loaded from cdnjs. If unavailable (offline / blocked), those two buttons will show an error but everything else in the app still works normally. -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="./LD PRINT 3D — Cost Calculator &amp; Billing_files/html2canvas.min.js.download"></script>
+<script src="./LD PRINT 3D — Cost Calculator &amp; Billing_files/jspdf.umd.min.js.download"></script>
 <!-- Firebase (compat build) — used only for optional cross-device Cloud Sync. If this fails to
      load (offline / blocked), cloud sync is simply unavailable and everything else still works. -->
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="./LD PRINT 3D — Cost Calculator &amp; Billing_files/firebase-app-compat.js.download"></script>
+<script src="./LD PRINT 3D — Cost Calculator &amp; Billing_files/firebase-firestore-compat.js.download"></script>
+<script src="./LD PRINT 3D — Cost Calculator &amp; Billing_files/firebase-auth-compat.js.download"></script>
 
 <!-- ===================== LOGIN SCREEN ===================== -->
-<div id="loginScreen" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;">
+<div id="loginScreen" style="min-height: 100vh; display: none; align-items: center; justify-content: center; padding: 20px;">
   <div style="width:100%;max-width:380px;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:30px 28px;">
     <div style="display:flex;align-items:center;gap:12px;margin-bottom:22px;">
       <div class="brand-mark">LD</div>
       <div><h1 style="font-family:var(--display);font-size:18px;margin:0;">LD PRINT 3D</h1><p style="margin:2px 0 0;font-size:10px;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase;">Sign in to continue</p></div>
     </div>
-    <div class="field" style="margin-bottom:12px;"><label>Email</label><input id="loginEmail" type="email" placeholder="you@example.com" autocomplete="username"></div>
+    <div class="field" style="margin-bottom:12px;"><label>Email</label><input id="loginEmail" type="email" placeholder="you@example.com" autocomplete="username" style="background-image: url(&quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA3ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMy1jMDExIDY2LjE0NTY2MSwgMjAxMi8wMi8wNi0xNDo1NjoyNyAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDpiYmZkZTQxOS00ZGRkLWU5NDYtOWQ2MC05OGExNGJiMTA3N2YiIHhtcE1NOkRvY3VtZW50SUQ9InhtcC5kaWQ6RDAyNDkwMkRDOTIyMTFFNkI0MzFGRTk2RjM1OTdENTciIHhtcE1NOkluc3RhbmNlSUQ9InhtcC5paWQ6RDAyNDkwMkNDOTIyMTFFNkI0MzFGRTk2RjM1OTdENTciIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIENDIDIwMTUgKFdpbmRvd3MpIj4gPHhtcE1NOkRlcml2ZWRGcm9tIHN0UmVmOmluc3RhbmNlSUQ9InhtcC5paWQ6OTU2NTE1NDItMmIzOC1kZjRkLTk0N2UtN2NjOTlmMjQ5ZGFjIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOmJiZmRlNDE5LTRkZGQtZTk0Ni05ZDYwLTk4YTE0YmIxMDc3ZiIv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&quot;) !important; background-repeat: no-repeat; background-size: 20px auto; background-position: 97% center; cursor: auto;" data-temp-mail-org="0"></div>
     <div class="field" style="margin-bottom:6px;"><label>Password</label><input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter') doSignIn();"></div>
-    <div style="text-align:right;margin-bottom:16px;"><a href="#" onclick="doForgotPassword();return false;" style="font-size:11.5px;color:var(--amber);text-decoration:none;">Forgot password?</a></div>
+    <div style="text-align:right;margin-bottom:16px;"><a href="https://ldprint3din.github.io/ld-print-3d-billing/#" onclick="doForgotPassword();return false;" style="font-size:11.5px;color:var(--amber);text-decoration:none;">Forgot password?</a></div>
     <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="doSignIn()">Sign In</button>
     <p class="hint" id="loginStatus" style="margin-top:12px;min-height:14px;"></p>
   </div>
 </div>
 
-<div id="appRoot" style="display:none;">
+<div id="appRoot" style="display: block;">
 <div class="topbar">
   <div class="brand">
     <div class="brand-mark">LD</div>
@@ -461,14 +1015,14 @@ tbody tr:last-child td{border-bottom:none;}
     </div>
   </div>
   <div class="mode-switch">
-    <button id="tabCalc" class="active" onclick="switchMode('calc')">Calculator</button>
-    <button id="tabBill" onclick="switchMode('bill')">Billing</button>
-    <button id="tabTx" onclick="switchMode('tx')">Transactions</button>
+    <button id="tabCalc" class="" onclick="switchMode('calc')">Calculator</button>
+    <button id="tabBill" onclick="switchMode('bill')" class="">Billing</button>
+    <button id="tabTx" onclick="switchMode('tx')" class="active">Transactions</button>
   </div>
   <div class="topbar-actions no-print">
     <button class="icon-btn" id="cloudBtn" title="Cloud sync (PIN) — works on any device" onclick="openCloudModal()">☁</button>
     <button class="icon-btn" title="Sign out" onclick="if(confirm('Sign out?')) doSignOut();">⎋</button>
-    <button class="icon-btn" id="folderBtn" title="Connect a data folder" onclick="folderBtnClick()">📁</button>
+    <button class="icon-btn connected" id="folderBtn" title="Data folder connected — saving locally" onclick="folderBtnClick()">📁</button>
     <button class="icon-btn" title="Settings" onclick="openSettings()">⚙</button>
   </div>
 </div>
@@ -476,7 +1030,7 @@ tbody tr:last-child td{border-bottom:none;}
 <div class="wrap">
 
   <!-- ===================== CALCULATOR VIEW ===================== -->
-  <div id="viewCalc" class="view active">
+  <div id="viewCalc" class="view">
     <div class="panel-head">
       <div>
         <span class="eyebrow">Cost Calculator</span>
@@ -524,7 +1078,1295 @@ tbody tr:last-child td{border-bottom:none;}
               <th class="al">Actions</th>
             </tr>
           </thead>
-          <tbody id="partsBody"></tbody>
+          <tbody id="partsBody"><tr>
+        <td class="al">06/12/2026</td>
+        <td class="al part-no">261206-02</td>
+        <td class="al">litterbox model final-Base</td>
+        <td class="al muted-cell">PLA</td>
+        <td class="al muted-cell">Black</td>
+        <td>300</td>
+        <td>₹1,400</td>
+        <td>10.00</td>
+        <td>5.00</td>
+        <td>1</td>
+        <td>₹420</td>
+        <td>₹100</td>
+        <td>₹500</td>
+        <td class="cost-total">₹1,020</td>
+        <td class="muted-cell">60%</td>
+        <td class="sell-price">₹1,632</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmxbowjnyg2jbx')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmxbowjnyg2jbx')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">06/12/2026</td>
+        <td class="al part-no">261206-03</td>
+        <td class="al">litterbox model-Top</td>
+        <td class="al muted-cell">PLA</td>
+        <td class="al muted-cell">Black</td>
+        <td>500</td>
+        <td>₹1,400</td>
+        <td>25.00</td>
+        <td>18.00</td>
+        <td>1</td>
+        <td>₹700</td>
+        <td>₹250</td>
+        <td>₹1,800</td>
+        <td class="cost-total">₹2,750</td>
+        <td class="muted-cell">60%</td>
+        <td class="sell-price">₹4,400</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmxbr2wf79plmt')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmxbr2wf79plmt')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">06/12/2026</td>
+        <td class="al part-no">261206-03</td>
+        <td class="al">hourglass_waist_piece_tubeOD75_end80</td>
+        <td class="al muted-cell">PLA</td>
+        <td class="al muted-cell">Red</td>
+        <td>40</td>
+        <td>₹1,400</td>
+        <td>2.00</td>
+        <td>0.72</td>
+        <td>1</td>
+        <td>₹56</td>
+        <td>₹20</td>
+        <td>₹72</td>
+        <td class="cost-total">₹148</td>
+        <td class="muted-cell">60%</td>
+        <td class="sell-price">₹237</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmxc1fmh7v2jz7')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmxc1fmh7v2jz7')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">05/12/2026</td>
+        <td class="al part-no">261205-01</td>
+        <td class="al">Brooch</td>
+        <td class="al muted-cell">PLA</td>
+        <td class="al muted-cell">Black,White</td>
+        <td>10</td>
+        <td>₹1,400</td>
+        <td>2.00</td>
+        <td>1.00</td>
+        <td>1</td>
+        <td>₹14</td>
+        <td>₹20</td>
+        <td>₹100</td>
+        <td class="cost-total">₹134</td>
+        <td class="muted-cell">60%</td>
+        <td class="sell-price">₹214</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmxac1nbm4g6ki')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmxac1nbm4g6ki')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">05/12/2026</td>
+        <td class="al part-no">261205-02</td>
+        <td class="al">3D Printed Part</td>
+        <td class="al muted-cell">PETG</td>
+        <td class="al muted-cell">Black</td>
+        <td>10</td>
+        <td>₹1,400</td>
+        <td>1.00</td>
+        <td>1.00</td>
+        <td>1</td>
+        <td>₹14</td>
+        <td>₹10</td>
+        <td>₹100</td>
+        <td class="cost-total">₹124</td>
+        <td class="muted-cell">60%</td>
+        <td class="sell-price">₹198</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmxahzofwutphc')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmxahzofwutphc')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">04/12/2026</td>
+        <td class="al part-no">261204-01</td>
+        <td class="al">christmas tree</td>
+        <td class="al muted-cell">PLA</td>
+        <td class="al muted-cell">Green</td>
+        <td>60</td>
+        <td>₹1,400</td>
+        <td>3.00</td>
+        <td>5.00</td>
+        <td>1</td>
+        <td>₹84</td>
+        <td>₹30</td>
+        <td>₹500</td>
+        <td class="cost-total">₹614</td>
+        <td class="muted-cell">60%</td>
+        <td class="sell-price">₹982</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmx8hvf87bw2og')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmx8hvf87bw2og')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">23/11/2026</td>
+        <td class="al part-no">261124-01</td>
+        <td class="al">3D Printed Part</td>
+        <td class="al muted-cell">PLA</td>
+        <td class="al muted-cell">red</td>
+        <td>10</td>
+        <td>₹1,400</td>
+        <td>0.50</td>
+        <td>0.00</td>
+        <td>1</td>
+        <td>₹14</td>
+        <td>₹5</td>
+        <td>₹0</td>
+        <td class="cost-total">₹19</td>
+        <td class="muted-cell">60%</td>
+        <td class="sell-price">₹30</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmwtm8fg7nl00s')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmwtm8fg7nl00s')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">23/11/2026</td>
+        <td class="al part-no">261124</td>
+        <td class="al">Designing Cost</td>
+        <td class="al muted-cell">—</td>
+        <td class="al muted-cell">—</td>
+        <td>0</td>
+        <td>₹1,400</td>
+        <td>0.00</td>
+        <td>1.95</td>
+        <td>1</td>
+        <td>₹0</td>
+        <td>₹0</td>
+        <td>₹195</td>
+        <td class="cost-total">₹195</td>
+        <td class="muted-cell">60%</td>
+        <td class="sell-price">₹312</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmwtm9u7bgdy6k')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmwtm9u7bgdy6k')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">01/11/2026</td>
+        <td class="al part-no">261101-01</td>
+        <td class="al">Design Charges with (1 Iteration)</td>
+        <td class="al muted-cell">—</td>
+        <td class="al muted-cell">—</td>
+        <td>0</td>
+        <td>₹1,400</td>
+        <td>0.00</td>
+        <td>4.70</td>
+        <td>1</td>
+        <td>₹0</td>
+        <td>₹0</td>
+        <td>₹470</td>
+        <td class="cost-total">₹470</td>
+        <td class="muted-cell">60%</td>
+        <td class="sell-price">₹752</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmvxmojdh93wxe')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmvxmojdh93wxe')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">01/11/2026</td>
+        <td class="al part-no">261101-02</td>
+        <td class="al">MHD_D101_SV_ARM-BRACKET_ASSY_LH_BASE_A (DELIVERED)</td>
+        <td class="al muted-cell">PETG</td>
+        <td class="al muted-cell">Black</td>
+        <td>30</td>
+        <td>₹1,400</td>
+        <td>2.00</td>
+        <td>2.00</td>
+        <td>1</td>
+        <td>₹42</td>
+        <td>₹20</td>
+        <td>₹200</td>
+        <td class="cost-total">₹262</td>
+        <td class="muted-cell">60%</td>
+        <td class="sell-price">₹419</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmvxmqfzc19n6j')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmvxmqfzc19n6j')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">01/11/2026</td>
+        <td class="al part-no">261101-03</td>
+        <td class="al">MHD_D101_SV_BRACKET_RH_A_1</td>
+        <td class="al muted-cell">—</td>
+        <td class="al muted-cell">—</td>
+        <td>30</td>
+        <td>₹1,400</td>
+        <td>2.00</td>
+        <td>2.00</td>
+        <td>1</td>
+        <td>₹42</td>
+        <td>₹20</td>
+        <td>₹200</td>
+        <td class="cost-total">₹262</td>
+        <td class="muted-cell">60%</td>
+        <td class="sell-price">₹419</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmvxmr61a9463b')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmvxmr61a9463b')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">01/11/2026</td>
+        <td class="al part-no">261101-04</td>
+        <td class="al">RH_V2</td>
+        <td class="al muted-cell">PETG</td>
+        <td class="al muted-cell">Black</td>
+        <td>30</td>
+        <td>₹1,400</td>
+        <td>2.50</td>
+        <td>2.30</td>
+        <td>1</td>
+        <td>₹42</td>
+        <td>₹25</td>
+        <td>₹230</td>
+        <td class="cost-total">₹297</td>
+        <td class="muted-cell">60%</td>
+        <td class="sell-price">₹475</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmvy0mm0jfpelq')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmvy0mm0jfpelq')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">01/11/2026</td>
+        <td class="al part-no">261101-05</td>
+        <td class="al">LH_V2</td>
+        <td class="al muted-cell">PETG</td>
+        <td class="al muted-cell">Black</td>
+        <td>30</td>
+        <td>₹1,400</td>
+        <td>2.50</td>
+        <td>2.30</td>
+        <td>1</td>
+        <td>₹42</td>
+        <td>₹25</td>
+        <td>₹230</td>
+        <td class="cost-total">₹297</td>
+        <td class="muted-cell">60%</td>
+        <td class="sell-price">₹475</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmvy0nxhxsw770')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmvy0nxhxsw770')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">01/11/2026</td>
+        <td class="al part-no">261101-06</td>
+        <td class="al">MHD_D101_SV_BRACKET_RH_A_1_(PART)</td>
+        <td class="al muted-cell">PETG</td>
+        <td class="al muted-cell">Black</td>
+        <td>20</td>
+        <td>₹1,400</td>
+        <td>2.00</td>
+        <td>2.00</td>
+        <td>1</td>
+        <td>₹28</td>
+        <td>₹20</td>
+        <td>₹200</td>
+        <td class="cost-total">₹248</td>
+        <td class="muted-cell">60%</td>
+        <td class="sell-price">₹397</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmvy1iwg1zwkmd')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmvy1iwg1zwkmd')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">01/11/2026</td>
+        <td class="al part-no">261101</td>
+        <td class="al">MHD_D101_SV_ARM-BRACKET_A_LH_BASE_A(PART)</td>
+        <td class="al muted-cell">PETG</td>
+        <td class="al muted-cell">Black</td>
+        <td>20</td>
+        <td>₹1,400</td>
+        <td>2.00</td>
+        <td>2.00</td>
+        <td>1</td>
+        <td>₹28</td>
+        <td>₹20</td>
+        <td>₹200</td>
+        <td class="cost-total">₹248</td>
+        <td class="muted-cell">60%</td>
+        <td class="sell-price">₹397</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmvy1k74ghwyag')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmvy1k74ghwyag')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">31/10/2026</td>
+        <td class="al part-no">261031-01</td>
+        <td class="al">6-Part's</td>
+        <td class="al muted-cell">PLA</td>
+        <td class="al muted-cell">Black</td>
+        <td>20</td>
+        <td>₹1,400</td>
+        <td>2.50</td>
+        <td>2.00</td>
+        <td>1</td>
+        <td>₹28</td>
+        <td>₹25</td>
+        <td>₹200</td>
+        <td class="cost-total">₹253</td>
+        <td class="muted-cell">60%</td>
+        <td class="sell-price">₹405</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmvwhg7c22nt6p')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmvwhg7c22nt6p')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">18/10/2026</td>
+        <td class="al part-no">261018-01</td>
+        <td class="al">3D Printed Part'S</td>
+        <td class="al muted-cell">PLA</td>
+        <td class="al muted-cell">Black</td>
+        <td>220</td>
+        <td>₹1,200</td>
+        <td>7.00</td>
+        <td>5.00</td>
+        <td>1</td>
+        <td>₹264</td>
+        <td>₹70</td>
+        <td>₹500</td>
+        <td class="cost-total">₹834</td>
+        <td class="muted-cell">65%</td>
+        <td class="sell-price">₹1,376</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmvdrsjns6lfac')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmvdrsjns6lfac')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">18/10/2026</td>
+        <td class="al part-no">261018-02</td>
+        <td class="al">3D Printed Part</td>
+        <td class="al muted-cell">PETG</td>
+        <td class="al muted-cell">black</td>
+        <td>23.1</td>
+        <td>₹1,400</td>
+        <td>1.50</td>
+        <td>1.50</td>
+        <td>1</td>
+        <td>₹32</td>
+        <td>₹15</td>
+        <td>₹150</td>
+        <td class="cost-total">₹197</td>
+        <td class="muted-cell">60%</td>
+        <td class="sell-price">₹316</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmvdxo2drkvczk')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmvdxo2drkvczk')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">16/10/2026</td>
+        <td class="al part-no">261016</td>
+        <td class="al">3D Printed Part</td>
+        <td class="al muted-cell">—</td>
+        <td class="al muted-cell">—</td>
+        <td>20</td>
+        <td>₹1,400</td>
+        <td>2.00</td>
+        <td>0.00</td>
+        <td>1</td>
+        <td>₹28</td>
+        <td>₹20</td>
+        <td>₹0</td>
+        <td class="cost-total">₹48</td>
+        <td class="muted-cell">60%</td>
+        <td class="sell-price">₹77</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmvau1oczlmf02')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmvau1oczlmf02')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">12/10/2026</td>
+        <td class="al part-no">261012-01</td>
+        <td class="al">Cookie Cutter</td>
+        <td class="al muted-cell">PLA</td>
+        <td class="al muted-cell">Black</td>
+        <td>5</td>
+        <td>₹1,400</td>
+        <td>0.25</td>
+        <td>0.10</td>
+        <td>1</td>
+        <td>₹7</td>
+        <td>₹3</td>
+        <td>₹10</td>
+        <td class="cost-total">₹20</td>
+        <td class="muted-cell">60%</td>
+        <td class="sell-price">₹31</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmv4u8pptcykbz')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmv4u8pptcykbz')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">12/10/2026</td>
+        <td class="al part-no">261012-02</td>
+        <td class="al">lay cutter</td>
+        <td class="al muted-cell">PLA</td>
+        <td class="al muted-cell">Black</td>
+        <td>25</td>
+        <td>₹1,400</td>
+        <td>1.50</td>
+        <td>0.50</td>
+        <td>1</td>
+        <td>₹35</td>
+        <td>₹15</td>
+        <td>₹50</td>
+        <td class="cost-total">₹100</td>
+        <td class="muted-cell">60%</td>
+        <td class="sell-price">₹160</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmv4vo5xnpjgzp')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmv4vo5xnpjgzp')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">10/10/2026</td>
+        <td class="al part-no">261010-01</td>
+        <td class="al">3D Printed Part</td>
+        <td class="al muted-cell">PLA</td>
+        <td class="al muted-cell">—</td>
+        <td>52</td>
+        <td>₹810</td>
+        <td>3.30</td>
+        <td>0.00</td>
+        <td>1</td>
+        <td>₹42</td>
+        <td>₹33</td>
+        <td>₹0</td>
+        <td class="cost-total">₹75</td>
+        <td class="muted-cell">60%</td>
+        <td class="sell-price">₹120</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmv2et6evar9uy')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmv2et6evar9uy')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">10/10/2026</td>
+        <td class="al part-no">261010-02</td>
+        <td class="al">3D Printed Part</td>
+        <td class="al muted-cell">—</td>
+        <td class="al muted-cell">—</td>
+        <td>47</td>
+        <td>₹810</td>
+        <td>2.00</td>
+        <td>0.00</td>
+        <td>1</td>
+        <td>₹38</td>
+        <td>₹20</td>
+        <td>₹0</td>
+        <td class="cost-total">₹58</td>
+        <td class="muted-cell">60%</td>
+        <td class="sell-price">₹93</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmv2ettgmhka9a')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmv2ettgmhka9a')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">10/10/2026</td>
+        <td class="al part-no">261010-03</td>
+        <td class="al">3D Printed Part</td>
+        <td class="al muted-cell">—</td>
+        <td class="al muted-cell">—</td>
+        <td>35</td>
+        <td>₹810</td>
+        <td>1.20</td>
+        <td>0.00</td>
+        <td>1</td>
+        <td>₹28</td>
+        <td>₹12</td>
+        <td>₹0</td>
+        <td class="cost-total">₹40</td>
+        <td class="muted-cell">60%</td>
+        <td class="sell-price">₹65</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmv2fgz3soymvm')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmv2fgz3soymvm')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">10/10/2026</td>
+        <td class="al part-no">261010-04</td>
+        <td class="al">3D Printed Part</td>
+        <td class="al muted-cell">—</td>
+        <td class="al muted-cell">—</td>
+        <td>65</td>
+        <td>₹810</td>
+        <td>3.30</td>
+        <td>0.00</td>
+        <td>1</td>
+        <td>₹53</td>
+        <td>₹33</td>
+        <td>₹0</td>
+        <td class="cost-total">₹86</td>
+        <td class="muted-cell">60%</td>
+        <td class="sell-price">₹137</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmv2fjeco6w3u8')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmv2fjeco6w3u8')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">05/10/2026</td>
+        <td class="al part-no">261005-01</td>
+        <td class="al">Mono Base</td>
+        <td class="al muted-cell">PLA</td>
+        <td class="al muted-cell">White</td>
+        <td>200</td>
+        <td>₹1,400</td>
+        <td>4.00</td>
+        <td>4.00</td>
+        <td>1</td>
+        <td>₹280</td>
+        <td>₹40</td>
+        <td>₹400</td>
+        <td class="cost-total">₹720</td>
+        <td class="muted-cell">60%</td>
+        <td class="sell-price">₹1,152</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmuvl1z55nm5md')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmuvl1z55nm5md')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">05/10/2026</td>
+        <td class="al part-no">261005-02</td>
+        <td class="al">6 Part Painting</td>
+        <td class="al muted-cell">—</td>
+        <td class="al muted-cell">—</td>
+        <td>200</td>
+        <td>₹1,400</td>
+        <td>0.00</td>
+        <td>3.00</td>
+        <td>1</td>
+        <td>₹280</td>
+        <td>₹0</td>
+        <td>₹300</td>
+        <td class="cost-total">₹580</td>
+        <td class="muted-cell">60%</td>
+        <td class="sell-price">₹928</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmuvl382hkzoku')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmuvl382hkzoku')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">04/10/2026</td>
+        <td class="al part-no">261004-01</td>
+        <td class="al">8-No's_3D Printed Part</td>
+        <td class="al muted-cell">PETG</td>
+        <td class="al muted-cell">Grey</td>
+        <td>370</td>
+        <td>₹1,200</td>
+        <td>16.00</td>
+        <td>10.00</td>
+        <td>1</td>
+        <td>₹444</td>
+        <td>₹160</td>
+        <td>₹1,000</td>
+        <td class="cost-total">₹1,604</td>
+        <td class="muted-cell">60%</td>
+        <td class="sell-price">₹2,566</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmutn87kltnu5d')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmutn87kltnu5d')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">30/09/2026</td>
+        <td class="al part-no">260930-01</td>
+        <td class="al">Hybrid_Tower_2 2</td>
+        <td class="al muted-cell">PLA</td>
+        <td class="al muted-cell">Grey,white</td>
+        <td>730</td>
+        <td>₹1,400</td>
+        <td>15.00</td>
+        <td>12.00</td>
+        <td>1</td>
+        <td>₹1,022</td>
+        <td>₹150</td>
+        <td>₹1,200</td>
+        <td class="cost-total">₹2,372</td>
+        <td class="muted-cell">60%</td>
+        <td class="sell-price">₹3,795</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmunpv2h678xlo')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmunpv2h678xlo')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">26/09/2026</td>
+        <td class="al part-no">260926-01</td>
+        <td class="al">Hybrid_Tower_2 1</td>
+        <td class="al muted-cell">PLA</td>
+        <td class="al muted-cell">White</td>
+        <td>350</td>
+        <td>₹1,400</td>
+        <td>16.00</td>
+        <td>8.00</td>
+        <td>1</td>
+        <td>₹490</td>
+        <td>₹160</td>
+        <td>₹800</td>
+        <td class="cost-total">₹1,450</td>
+        <td class="muted-cell">70%</td>
+        <td class="sell-price">₹2,465</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmuhw7ilc4ea1e')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmuhw7ilc4ea1e')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">26/09/2026</td>
+        <td class="al part-no">260926-02</td>
+        <td class="al">Rock anchor</td>
+        <td class="al muted-cell">PLA</td>
+        <td class="al muted-cell">Grey</td>
+        <td>411.6</td>
+        <td>₹1,400</td>
+        <td>14.00</td>
+        <td>14.00</td>
+        <td>1</td>
+        <td>₹576</td>
+        <td>₹140</td>
+        <td>₹1,400</td>
+        <td class="cost-total">₹2,116</td>
+        <td class="muted-cell">70%</td>
+        <td class="sell-price">₹3,598</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmuhwmo8xrv6pe')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmuhwmo8xrv6pe')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">26/09/2026</td>
+        <td class="al part-no">260926-03</td>
+        <td class="al">Mono</td>
+        <td class="al muted-cell">PLA</td>
+        <td class="al muted-cell">White</td>
+        <td>753</td>
+        <td>₹1,400</td>
+        <td>30.00</td>
+        <td>22.00</td>
+        <td>1</td>
+        <td>₹1,054</td>
+        <td>₹300</td>
+        <td>₹2,200</td>
+        <td class="cost-total">₹3,554</td>
+        <td class="muted-cell">80%</td>
+        <td class="sell-price">₹6,398</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmuhwsly1qbyes')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmuhwsly1qbyes')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">24/09/2026</td>
+        <td class="al part-no">260924-01</td>
+        <td class="al">Candle Mold</td>
+        <td class="al muted-cell">PLA</td>
+        <td class="al muted-cell">White</td>
+        <td>217</td>
+        <td>₹1,200</td>
+        <td>5.00</td>
+        <td>5.00</td>
+        <td>1</td>
+        <td>₹260</td>
+        <td>₹50</td>
+        <td>₹500</td>
+        <td class="cost-total">₹810</td>
+        <td class="muted-cell">60%</td>
+        <td class="sell-price">₹1,297</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmufs2i4s8nwn7')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmufs2i4s8nwn7')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">16/09/2026</td>
+        <td class="al part-no">260916-01</td>
+        <td class="al">Test part1</td>
+        <td class="al muted-cell">PLA</td>
+        <td class="al muted-cell">Red</td>
+        <td>50</td>
+        <td>₹1,400</td>
+        <td>3.00</td>
+        <td>1.50</td>
+        <td>1</td>
+        <td>₹70</td>
+        <td>₹30</td>
+        <td>₹150</td>
+        <td class="cost-total">₹250</td>
+        <td class="muted-cell">60%</td>
+        <td class="sell-price">₹400</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmu3pyc07w76bt')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmu3pyc07w76bt')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">13/09/2026</td>
+        <td class="al part-no">260913-01</td>
+        <td class="al">Solar STL 3D</td>
+        <td class="al muted-cell">PLA</td>
+        <td class="al muted-cell">Grey</td>
+        <td>200</td>
+        <td>₹1,400</td>
+        <td>10.00</td>
+        <td>5.00</td>
+        <td>1</td>
+        <td>₹280</td>
+        <td>₹100</td>
+        <td>₹500</td>
+        <td class="cost-total">₹880</td>
+        <td class="muted-cell">60%</td>
+        <td class="sell-price">₹1,408</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmu042s3l8dils')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmu042s3l8dils')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">09/09/2026</td>
+        <td class="al part-no">260909-01</td>
+        <td class="al">Moon wolf</td>
+        <td class="al muted-cell">PLA</td>
+        <td class="al muted-cell">White</td>
+        <td>120</td>
+        <td>₹1,400</td>
+        <td>7.00</td>
+        <td>2.50</td>
+        <td>1</td>
+        <td>₹168</td>
+        <td>₹70</td>
+        <td>₹250</td>
+        <td class="cost-total">₹488</td>
+        <td class="muted-cell">10%</td>
+        <td class="sell-price">₹537</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmttr41xc7anu6')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmttr41xc7anu6')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">09/09/2026</td>
+        <td class="al part-no">260909-02</td>
+        <td class="al">Fugit Toy Gar Box</td>
+        <td class="al muted-cell">PLA</td>
+        <td class="al muted-cell">Black</td>
+        <td>10</td>
+        <td>₹1,400</td>
+        <td>1.00</td>
+        <td>0.50</td>
+        <td>1</td>
+        <td>₹14</td>
+        <td>₹10</td>
+        <td>₹50</td>
+        <td class="cost-total">₹74</td>
+        <td class="muted-cell">40%</td>
+        <td class="sell-price">₹104</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmttro8ww5p5wm')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmttro8ww5p5wm')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">09/09/2026</td>
+        <td class="al part-no">260909</td>
+        <td class="al">Clock Calander</td>
+        <td class="al muted-cell">PLA</td>
+        <td class="al muted-cell">White,Black</td>
+        <td>200</td>
+        <td>₹1,400</td>
+        <td>6.00</td>
+        <td>2.50</td>
+        <td>1</td>
+        <td>₹280</td>
+        <td>₹60</td>
+        <td>₹250</td>
+        <td class="cost-total">₹590</td>
+        <td class="muted-cell">10%</td>
+        <td class="sell-price">₹649</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmttrrn0gpzgmw')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmttrrn0gpzgmw')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">09/09/2026</td>
+        <td class="al part-no">260909-03</td>
+        <td class="al">Rockery Terrain</td>
+        <td class="al muted-cell">PLA</td>
+        <td class="al muted-cell">Black</td>
+        <td>750</td>
+        <td>₹1,400</td>
+        <td>26.00</td>
+        <td>10.00</td>
+        <td>1</td>
+        <td>₹1,050</td>
+        <td>₹260</td>
+        <td>₹1,000</td>
+        <td class="cost-total">₹2,310</td>
+        <td class="muted-cell">50%</td>
+        <td class="sell-price">₹3,465</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmttyodi0enc10')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmttyodi0enc10')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">08/09/2026</td>
+        <td class="al part-no">260908-01</td>
+        <td class="al">Card Holder</td>
+        <td class="al muted-cell">PLA</td>
+        <td class="al muted-cell">Balck</td>
+        <td>88</td>
+        <td>₹1,400</td>
+        <td>3.80</td>
+        <td>1.50</td>
+        <td>1</td>
+        <td>₹123</td>
+        <td>₹38</td>
+        <td>₹150</td>
+        <td class="cost-total">₹311</td>
+        <td class="muted-cell">10%</td>
+        <td class="sell-price">₹342</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmtsdksxzla1rx')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmtsdksxzla1rx')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">08/09/2026</td>
+        <td class="al part-no">260908-02</td>
+        <td class="al">Toothless Figurine</td>
+        <td class="al muted-cell">PLA</td>
+        <td class="al muted-cell">White (Primed)</td>
+        <td>60</td>
+        <td>₹1,400</td>
+        <td>3.30</td>
+        <td>1.15</td>
+        <td>1</td>
+        <td>₹84</td>
+        <td>₹33</td>
+        <td>₹115</td>
+        <td class="cost-total">₹232</td>
+        <td class="muted-cell">50%</td>
+        <td class="sell-price">₹348</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmtse1fe9sjnxx')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmtse1fe9sjnxx')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">07/09/2026</td>
+        <td class="al part-no">260907</td>
+        <td class="al">3D Printed Part</td>
+        <td class="al muted-cell">Pla</td>
+        <td class="al muted-cell">Red</td>
+        <td>45</td>
+        <td>₹1,400</td>
+        <td>3.00</td>
+        <td>1.50</td>
+        <td>1</td>
+        <td>₹63</td>
+        <td>₹30</td>
+        <td>₹150</td>
+        <td class="cost-total">₹243</td>
+        <td class="muted-cell">50%</td>
+        <td class="sell-price">₹365</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmtqu0d17sl9z1')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmtqu0d17sl9z1')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">06/09/2026</td>
+        <td class="al part-no">260906-01</td>
+        <td class="al">3D Printed Part</td>
+        <td class="al muted-cell">PLA</td>
+        <td class="al muted-cell">Yellow</td>
+        <td>50</td>
+        <td>₹1,400</td>
+        <td>2.00</td>
+        <td>1.00</td>
+        <td>1</td>
+        <td>₹70</td>
+        <td>₹20</td>
+        <td>₹100</td>
+        <td class="cost-total">₹190</td>
+        <td class="muted-cell">50%</td>
+        <td class="sell-price">₹285</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmtpw3ojjbqez1')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmtpw3ojjbqez1')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">05/09/2026</td>
+        <td class="al part-no">260905-01</td>
+        <td class="al">Watch</td>
+        <td class="al muted-cell">PLA</td>
+        <td class="al muted-cell">grey</td>
+        <td>25</td>
+        <td>₹1,200</td>
+        <td>1.00</td>
+        <td>2.00</td>
+        <td>1</td>
+        <td>₹30</td>
+        <td>₹10</td>
+        <td>₹200</td>
+        <td class="cost-total">₹240</td>
+        <td class="muted-cell">45%</td>
+        <td class="sell-price">₹348</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmto1j7gofyf0y')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmto1j7gofyf0y')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">05/09/2026</td>
+        <td class="al part-no">260905-02</td>
+        <td class="al">Coaster</td>
+        <td class="al muted-cell">PLA</td>
+        <td class="al muted-cell">grey</td>
+        <td>20</td>
+        <td>₹1,200</td>
+        <td>1.00</td>
+        <td>0.50</td>
+        <td>1</td>
+        <td>₹24</td>
+        <td>₹10</td>
+        <td>₹50</td>
+        <td class="cost-total">₹84</td>
+        <td class="muted-cell">50%</td>
+        <td class="sell-price">₹126</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmto1te9spbbq8')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmto1te9spbbq8')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">05/09/2026</td>
+        <td class="al part-no">260905-03</td>
+        <td class="al">Coster 2 Colour</td>
+        <td class="al muted-cell">PLA</td>
+        <td class="al muted-cell">Yellow</td>
+        <td>40</td>
+        <td>₹1,200</td>
+        <td>1.50</td>
+        <td>0.75</td>
+        <td>1</td>
+        <td>₹48</td>
+        <td>₹15</td>
+        <td>₹75</td>
+        <td class="cost-total">₹138</td>
+        <td class="muted-cell">50%</td>
+        <td class="sell-price">₹207</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmto273pcbp04j')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmto273pcbp04j')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">01/09/2026</td>
+        <td class="al part-no">260901-01</td>
+        <td class="al">OUTDOOR PH STAND</td>
+        <td class="al muted-cell">PLA</td>
+        <td class="al muted-cell">OLIVE GREEN</td>
+        <td>14</td>
+        <td>₹1,200</td>
+        <td>1.00</td>
+        <td>0.25</td>
+        <td>1</td>
+        <td>₹17</td>
+        <td>₹10</td>
+        <td>₹25</td>
+        <td class="cost-total">₹52</td>
+        <td class="muted-cell">40%</td>
+        <td class="sell-price">₹73</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmtib66yysowdz')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmtib66yysowdz')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">31/08/2026</td>
+        <td class="al part-no">260831-01</td>
+        <td class="al">U clamp</td>
+        <td class="al muted-cell">Pla</td>
+        <td class="al muted-cell">Red</td>
+        <td>50</td>
+        <td>₹1,200</td>
+        <td>3.00</td>
+        <td>2.00</td>
+        <td>1</td>
+        <td>₹60</td>
+        <td>₹30</td>
+        <td>₹200</td>
+        <td class="cost-total">₹290</td>
+        <td class="muted-cell">40%</td>
+        <td class="sell-price">₹406</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmth3ymnhjrrzt')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmth3ymnhjrrzt')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">31/08/2026</td>
+        <td class="al part-no">260831-02</td>
+        <td class="al">C-clapm</td>
+        <td class="al muted-cell">PLA</td>
+        <td class="al muted-cell">red</td>
+        <td>30</td>
+        <td>₹1,200</td>
+        <td>3.00</td>
+        <td>2.00</td>
+        <td>1</td>
+        <td>₹36</td>
+        <td>₹30</td>
+        <td>₹200</td>
+        <td class="cost-total">₹266</td>
+        <td class="muted-cell">40%</td>
+        <td class="sell-price">₹372</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmth5czf0acbb9')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmth5czf0acbb9')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">30/08/2026</td>
+        <td class="al part-no">260830-01</td>
+        <td class="al">3D Printed Part</td>
+        <td class="al muted-cell">PLA</td>
+        <td class="al muted-cell">GREY</td>
+        <td>70</td>
+        <td>₹1,200</td>
+        <td>3.00</td>
+        <td>1.29</td>
+        <td>1</td>
+        <td>₹84</td>
+        <td>₹30</td>
+        <td>₹129</td>
+        <td class="cost-total">₹243</td>
+        <td class="muted-cell">40%</td>
+        <td class="sell-price">₹340</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmtffahqmyn2xt')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmtffahqmyn2xt')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">26/08/2026</td>
+        <td class="al part-no">260826-001</td>
+        <td class="al">Chopper</td>
+        <td class="al muted-cell">—</td>
+        <td class="al muted-cell">—</td>
+        <td>50</td>
+        <td>₹1,200</td>
+        <td>3.00</td>
+        <td>1.50</td>
+        <td>1</td>
+        <td>₹60</td>
+        <td>₹30</td>
+        <td>₹150</td>
+        <td class="cost-total">₹240</td>
+        <td class="muted-cell">40%</td>
+        <td class="sell-price">₹336</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmt9nxb0qpuovb')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmt9nxb0qpuovb')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">26/08/2026</td>
+        <td class="al part-no">260826-002</td>
+        <td class="al">Chopper_v1</td>
+        <td class="al muted-cell">PLA</td>
+        <td class="al muted-cell">Black</td>
+        <td>50</td>
+        <td>₹1,200</td>
+        <td>3.00</td>
+        <td>1.50</td>
+        <td>1</td>
+        <td>₹60</td>
+        <td>₹30</td>
+        <td>₹150</td>
+        <td class="cost-total">₹240</td>
+        <td class="muted-cell">40%</td>
+        <td class="sell-price">₹336</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmt9ouzewaimoe')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmt9ouzewaimoe')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">26/08/2026</td>
+        <td class="al part-no">260826-03</td>
+        <td class="al">sar-1</td>
+        <td class="al muted-cell">PETG</td>
+        <td class="al muted-cell">gray</td>
+        <td>20</td>
+        <td>₹1,400</td>
+        <td>0.50</td>
+        <td>0.50</td>
+        <td>1</td>
+        <td>₹28</td>
+        <td>₹5</td>
+        <td>₹50</td>
+        <td class="cost-total">₹83</td>
+        <td class="muted-cell">40%</td>
+        <td class="sell-price">₹116</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmta06s7p0stzh')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmta06s7p0stzh')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">25/08/2026</td>
+        <td class="al part-no">260825</td>
+        <td class="al">3D Printed Part</td>
+        <td class="al muted-cell">—</td>
+        <td class="al muted-cell">—</td>
+        <td>40</td>
+        <td>₹1,200</td>
+        <td>4.00</td>
+        <td>3.50</td>
+        <td>1</td>
+        <td>₹48</td>
+        <td>₹40</td>
+        <td>₹350</td>
+        <td class="cost-total">₹438</td>
+        <td class="muted-cell">40%</td>
+        <td class="sell-price">₹613</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmt8fv2zdor8j9')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmt8fv2zdor8j9')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">25/08/2026</td>
+        <td class="al part-no">260825-02</td>
+        <td class="al">VAMSHI</td>
+        <td class="al muted-cell">—</td>
+        <td class="al muted-cell">—</td>
+        <td>40</td>
+        <td>₹1,200</td>
+        <td>3.00</td>
+        <td>3.00</td>
+        <td>1</td>
+        <td>₹48</td>
+        <td>₹30</td>
+        <td>₹300</td>
+        <td class="cost-total">₹378</td>
+        <td class="muted-cell">30%</td>
+        <td class="sell-price">₹491</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmt8hev12wgrb7')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmt8hev12wgrb7')">Delete</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td class="al">25/08/2026</td>
+        <td class="al part-no">260825-03</td>
+        <td class="al">3D Printed Part</td>
+        <td class="al muted-cell">—</td>
+        <td class="al muted-cell">—</td>
+        <td>10</td>
+        <td>₹1,200</td>
+        <td>1.00</td>
+        <td>1.00</td>
+        <td>1</td>
+        <td>₹12</td>
+        <td>₹10</td>
+        <td>₹100</td>
+        <td class="cost-total">₹122</td>
+        <td class="muted-cell">40%</td>
+        <td class="sell-price">₹171</td>
+        <td class="al">
+          <div class="row-actions">
+            <button class="btn btn-ghost btn-sm" onclick="openPartModal('pmt8r0psdmc0u2')">Edit</button>
+            <button class="btn btn-danger-ghost btn-sm" onclick="deletePart('pmt8r0psdmc0u2')">Delete</button>
+          </div>
+        </td>
+      </tr></tbody>
         </table>
       </div>
     </div>
@@ -532,17 +2374,17 @@ tbody tr:last-child td{border-bottom:none;}
     <div class="console">
       <div class="readout">
         <span class="label">Total order qty</span>
-        <span class="value" id="sumQty">0</span>
+        <span class="value" id="sumQty">56</span>
       </div>
       <div class="console-divider"></div>
       <div class="readout">
         <span class="label">Total printing time</span>
-        <span class="value" id="sumHours">0.0<small>hrs</small></span>
+        <span class="value" id="sumHours">274.1<small>hrs</small></span>
       </div>
       <div class="console-divider"></div>
       <div class="readout">
         <span class="label">Estimated production</span>
-        <span class="value" id="sumDays">0<small>days</small></span>
+        <span class="value" id="sumDays">35<small>days</small></span>
       </div>
       <div class="printer-count-field">
         <label>Printers</label>
@@ -578,16 +2420,464 @@ tbody tr:last-child td{border-bottom:none;}
             <div class="field"><label id="invNumberLabel">Invoice No.</label><input id="invNumber" type="text" oninput="renderInvoicePreview()"></div>
             <div class="field"><label>Date</label><input id="invDate" type="date" oninput="renderInvoicePreview()"></div>
             <div class="field"><label>Customer name</label><input id="invCustomer" type="text" value="M/S " list="customerSuggestions" placeholder="Customer name" oninput="renderInvoicePreview()"></div>
-            <div class="field"><label>Contact (phone / email)</label><input id="invContact" type="text" list="contactSuggestions" placeholder="Phone / email" oninput="renderInvoicePreview()"></div>
+            <div class="field"><label>Contact (phone / email)</label><input id="invContact" type="text" list="contactSuggestions" placeholder="Phone / email" oninput="renderInvoicePreview()" style="background-image: url(&quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA3ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMy1jMDExIDY2LjE0NTY2MSwgMjAxMi8wMi8wNi0xNDo1NjoyNyAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDpiYmZkZTQxOS00ZGRkLWU5NDYtOWQ2MC05OGExNGJiMTA3N2YiIHhtcE1NOkRvY3VtZW50SUQ9InhtcC5kaWQ6RDAyNDkwMkRDOTIyMTFFNkI0MzFGRTk2RjM1OTdENTciIHhtcE1NOkluc3RhbmNlSUQ9InhtcC5paWQ6RDAyNDkwMkNDOTIyMTFFNkI0MzFGRTk2RjM1OTdENTciIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIENDIDIwMTUgKFdpbmRvd3MpIj4gPHhtcE1NOkRlcml2ZWRGcm9tIHN0UmVmOmluc3RhbmNlSUQ9InhtcC5paWQ6OTU2NTE1NDItMmIzOC1kZjRkLTk0N2UtN2NjOTlmMjQ5ZGFjIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOmJiZmRlNDE5LTRkZGQtZTk0Ni05ZDYwLTk4YTE0YmIxMDc3ZiIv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&quot;) !important; background-repeat: no-repeat; background-size: 20px auto; background-position: 97% center; cursor: auto;" data-temp-mail-org="1"></div>
             <div class="field"><label>Customer address (optional)</label><input id="invCustomerAddress" type="text" placeholder="Leave blank if not needed" oninput="renderInvoicePreview()"></div>
-            <datalist id="customerSuggestions"></datalist>
-            <datalist id="contactSuggestions"></datalist>
+            <datalist id="customerSuggestions"><option value="M/S Sradha"></option><option value="M/S Abhilash"></option><option value="M/S Thejus Sabu"></option></datalist>
+            <datalist id="contactSuggestions"><option value="+91 96455 95153"></option><option value="+91 90721 53295"></option><option value="+91 82811 43329"></option></datalist>
           </div>
         </div>
 
         <div class="side-card">
           <h4>Select parts to bill <span class="hint" style="text-transform:none;font-weight:400;">(newest first)</span></h4>
-          <div class="pick-list" id="pickList"></div>
+          <div class="pick-list" id="pickList"><label class="pick-row">
+      <input type="checkbox" checked="" onchange="togglePart('pmxc1fmh7v2jz7', this.checked)">
+      <div class="pr-main">
+        <div class="pn">261206-03</div>
+        <div class="pd">hourglass_waist_piece_tubeOD75_end80 — PLA, Red</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹237 &nbsp;=&nbsp; <b>₹237</b></div>
+      </div>
+      <div class="pr-price">₹237</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmxbr2wf79plmt', this.checked)">
+      <div class="pr-main">
+        <div class="pn">261206-03</div>
+        <div class="pd">litterbox model-Top — PLA, Black · 246.4x244.5x194.5mm</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹4,400 &nbsp;=&nbsp; <b>₹4,400</b></div>
+      </div>
+      <div class="pr-price">₹4,400</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmxbowjnyg2jbx', this.checked)">
+      <div class="pr-main">
+        <div class="pn">261206-02</div>
+        <div class="pd">litterbox model final-Base — PLA, Black</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹1,632 &nbsp;=&nbsp; <b>₹1,632</b></div>
+      </div>
+      <div class="pr-price">₹1,632</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmxahzofwutphc', this.checked)">
+      <div class="pr-main">
+        <div class="pn">261205-02</div>
+        <div class="pd">3D Printed Part — PETG, Black</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹198 &nbsp;=&nbsp; <b>₹198</b></div>
+      </div>
+      <div class="pr-price">₹198</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmxac1nbm4g6ki', this.checked)">
+      <div class="pr-main">
+        <div class="pn">261205-01</div>
+        <div class="pd">Brooch — PLA, Black,White</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹214 &nbsp;=&nbsp; <b>₹214</b></div>
+      </div>
+      <div class="pr-price">₹214</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmx8hvf87bw2og', this.checked)">
+      <div class="pr-main">
+        <div class="pn">261204-01</div>
+        <div class="pd">christmas tree — PLA, Green</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹982 &nbsp;=&nbsp; <b>₹982</b></div>
+      </div>
+      <div class="pr-price">₹982</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmwtm9u7bgdy6k', this.checked)">
+      <div class="pr-main">
+        <div class="pn">261124</div>
+        <div class="pd">Designing Cost</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹312 &nbsp;=&nbsp; <b>₹312</b></div>
+      </div>
+      <div class="pr-price">₹312</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmwtm8fg7nl00s', this.checked)">
+      <div class="pr-main">
+        <div class="pn">261124-01</div>
+        <div class="pd">3D Printed Part — PLA, red</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹30 &nbsp;=&nbsp; <b>₹30</b></div>
+      </div>
+      <div class="pr-price">₹30</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmvy1k74ghwyag', this.checked)">
+      <div class="pr-main">
+        <div class="pn">261101</div>
+        <div class="pd">MHD_D101_SV_ARM-BRACKET_A_LH_BASE_A(PART) — PETG, Black</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹397 &nbsp;=&nbsp; <b>₹397</b></div>
+      </div>
+      <div class="pr-price">₹397</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmvy1iwg1zwkmd', this.checked)">
+      <div class="pr-main">
+        <div class="pn">261101-06</div>
+        <div class="pd">MHD_D101_SV_BRACKET_RH_A_1_(PART) — PETG, Black</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹397 &nbsp;=&nbsp; <b>₹397</b></div>
+      </div>
+      <div class="pr-price">₹397</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmvy0nxhxsw770', this.checked)">
+      <div class="pr-main">
+        <div class="pn">261101-05</div>
+        <div class="pd">LH_V2 — PETG, Black</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹475 &nbsp;=&nbsp; <b>₹475</b></div>
+      </div>
+      <div class="pr-price">₹475</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmvy0mm0jfpelq', this.checked)">
+      <div class="pr-main">
+        <div class="pn">261101-04</div>
+        <div class="pd">RH_V2 — PETG, Black</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹475 &nbsp;=&nbsp; <b>₹475</b></div>
+      </div>
+      <div class="pr-price">₹475</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmvxmr61a9463b', this.checked)">
+      <div class="pr-main">
+        <div class="pn">261101-03</div>
+        <div class="pd">MHD_D101_SV_BRACKET_RH_A_1</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹419 &nbsp;=&nbsp; <b>₹419</b></div>
+      </div>
+      <div class="pr-price">₹419</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmvxmqfzc19n6j', this.checked)">
+      <div class="pr-main">
+        <div class="pn">261101-02</div>
+        <div class="pd">MHD_D101_SV_ARM-BRACKET_ASSY_LH_BASE_A (DELIVERED) — PETG, Black</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹419 &nbsp;=&nbsp; <b>₹419</b></div>
+      </div>
+      <div class="pr-price">₹419</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmvxmojdh93wxe', this.checked)">
+      <div class="pr-main">
+        <div class="pn">261101-01</div>
+        <div class="pd">Design Charges with (1 Iteration)</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹752 &nbsp;=&nbsp; <b>₹752</b></div>
+      </div>
+      <div class="pr-price">₹752</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmvwhg7c22nt6p', this.checked)">
+      <div class="pr-main">
+        <div class="pn">261031-01</div>
+        <div class="pd">6-Part's — PLA, Black</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹405 &nbsp;=&nbsp; <b>₹405</b></div>
+      </div>
+      <div class="pr-price">₹405</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmvdxo2drkvczk', this.checked)">
+      <div class="pr-main">
+        <div class="pn">261018-02</div>
+        <div class="pd">3D Printed Part — PETG, black</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹316 &nbsp;=&nbsp; <b>₹316</b></div>
+      </div>
+      <div class="pr-price">₹316</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmvdrsjns6lfac', this.checked)">
+      <div class="pr-main">
+        <div class="pn">261018-01</div>
+        <div class="pd">3D Printed Part'S — PLA, Black</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹1,376 &nbsp;=&nbsp; <b>₹1,376</b></div>
+      </div>
+      <div class="pr-price">₹1,376</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmvau1oczlmf02', this.checked)">
+      <div class="pr-main">
+        <div class="pn">261016</div>
+        <div class="pd">3D Printed Part</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹77 &nbsp;=&nbsp; <b>₹77</b></div>
+      </div>
+      <div class="pr-price">₹77</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmv4vo5xnpjgzp', this.checked)">
+      <div class="pr-main">
+        <div class="pn">261012-02</div>
+        <div class="pd">lay cutter — PLA, Black · 45x45x16mm</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹160 &nbsp;=&nbsp; <b>₹160</b></div>
+      </div>
+      <div class="pr-price">₹160</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmv4u8pptcykbz', this.checked)">
+      <div class="pr-main">
+        <div class="pn">261012-01</div>
+        <div class="pd">Cookie Cutter — PLA, Black · 30x30x12mm</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹31 &nbsp;=&nbsp; <b>₹31</b></div>
+      </div>
+      <div class="pr-price">₹31</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmv2fjeco6w3u8', this.checked)">
+      <div class="pr-main">
+        <div class="pn">261010-04</div>
+        <div class="pd">3D Printed Part</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹137 &nbsp;=&nbsp; <b>₹137</b></div>
+      </div>
+      <div class="pr-price">₹137</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmv2fgz3soymvm', this.checked)">
+      <div class="pr-main">
+        <div class="pn">261010-03</div>
+        <div class="pd">3D Printed Part</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹65 &nbsp;=&nbsp; <b>₹65</b></div>
+      </div>
+      <div class="pr-price">₹65</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmv2ettgmhka9a', this.checked)">
+      <div class="pr-main">
+        <div class="pn">261010-02</div>
+        <div class="pd">3D Printed Part</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹93 &nbsp;=&nbsp; <b>₹93</b></div>
+      </div>
+      <div class="pr-price">₹93</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmv2et6evar9uy', this.checked)">
+      <div class="pr-main">
+        <div class="pn">261010-01</div>
+        <div class="pd">3D Printed Part — PLA</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹120 &nbsp;=&nbsp; <b>₹120</b></div>
+      </div>
+      <div class="pr-price">₹120</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmuvl382hkzoku', this.checked)">
+      <div class="pr-main">
+        <div class="pn">261005-02</div>
+        <div class="pd">6 Part Painting</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹928 &nbsp;=&nbsp; <b>₹928</b></div>
+      </div>
+      <div class="pr-price">₹928</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmuvl1z55nm5md', this.checked)">
+      <div class="pr-main">
+        <div class="pn">261005-01</div>
+        <div class="pd">Mono Base — PLA, White · 150x150x30mm</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹1,152 &nbsp;=&nbsp; <b>₹1,152</b></div>
+      </div>
+      <div class="pr-price">₹1,152</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmutn87kltnu5d', this.checked)">
+      <div class="pr-main">
+        <div class="pn">261004-01</div>
+        <div class="pd">8-No's_3D Printed Part — PETG, Grey</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹2,566 &nbsp;=&nbsp; <b>₹2,566</b></div>
+      </div>
+      <div class="pr-price">₹2,566</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmunpv2h678xlo', this.checked)">
+      <div class="pr-main">
+        <div class="pn">260930-01</div>
+        <div class="pd">Hybrid_Tower_2 2 — PLA, Grey,white · 240x240x660mm</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹3,795 &nbsp;=&nbsp; <b>₹3,795</b></div>
+      </div>
+      <div class="pr-price">₹3,795</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmuhwsly1qbyes', this.checked)">
+      <div class="pr-main">
+        <div class="pn">260926-03</div>
+        <div class="pd">Mono — PLA, White · 238x170x600mm</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹6,398 &nbsp;=&nbsp; <b>₹6,398</b></div>
+      </div>
+      <div class="pr-price">₹6,398</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmuhwmo8xrv6pe', this.checked)">
+      <div class="pr-main">
+        <div class="pn">260926-02</div>
+        <div class="pd">Rock anchor — PLA, Grey · 150x150x250mm</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹3,598 &nbsp;=&nbsp; <b>₹3,598</b></div>
+      </div>
+      <div class="pr-price">₹3,598</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmuhw7ilc4ea1e', this.checked)">
+      <div class="pr-main">
+        <div class="pn">260926-01</div>
+        <div class="pd">Hybrid_Tower_2 1 — PLA, White · 660x199x221mm</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹2,465 &nbsp;=&nbsp; <b>₹2,465</b></div>
+      </div>
+      <div class="pr-price">₹2,465</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmufs2i4s8nwn7', this.checked)">
+      <div class="pr-main">
+        <div class="pn">260924-01</div>
+        <div class="pd">Candle Mold — PLA, White · 150x150x174mm</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹1,297 &nbsp;=&nbsp; <b>₹1,297</b></div>
+      </div>
+      <div class="pr-price">₹1,297</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmu3pyc07w76bt', this.checked)">
+      <div class="pr-main">
+        <div class="pn">260916-01</div>
+        <div class="pd">Test part1 — PLA, Red</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹400 &nbsp;=&nbsp; <b>₹400</b></div>
+      </div>
+      <div class="pr-price">₹400</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmu042s3l8dils', this.checked)">
+      <div class="pr-main">
+        <div class="pn">260913-01</div>
+        <div class="pd">Solar STL 3D — PLA, Grey</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹1,408 &nbsp;=&nbsp; <b>₹1,408</b></div>
+      </div>
+      <div class="pr-price">₹1,408</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmttyodi0enc10', this.checked)">
+      <div class="pr-main">
+        <div class="pn">260909-03</div>
+        <div class="pd">Rockery Terrain — PLA, Black</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹3,465 &nbsp;=&nbsp; <b>₹3,465</b></div>
+      </div>
+      <div class="pr-price">₹3,465</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmttrrn0gpzgmw', this.checked)">
+      <div class="pr-main">
+        <div class="pn">260909</div>
+        <div class="pd">Clock Calander — PLA, White,Black</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹649 &nbsp;=&nbsp; <b>₹649</b></div>
+      </div>
+      <div class="pr-price">₹649</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmttro8ww5p5wm', this.checked)">
+      <div class="pr-main">
+        <div class="pn">260909-02</div>
+        <div class="pd">Fugit Toy Gar Box — PLA, Black</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹104 &nbsp;=&nbsp; <b>₹104</b></div>
+      </div>
+      <div class="pr-price">₹104</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmttr41xc7anu6', this.checked)">
+      <div class="pr-main">
+        <div class="pn">260909-01</div>
+        <div class="pd">Moon wolf — PLA, White</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹537 &nbsp;=&nbsp; <b>₹537</b></div>
+      </div>
+      <div class="pr-price">₹537</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmtse1fe9sjnxx', this.checked)">
+      <div class="pr-main">
+        <div class="pn">260908-02</div>
+        <div class="pd">Toothless Figurine — PLA, White (Primed)</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹348 &nbsp;=&nbsp; <b>₹348</b></div>
+      </div>
+      <div class="pr-price">₹348</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmtsdksxzla1rx', this.checked)">
+      <div class="pr-main">
+        <div class="pn">260908-01</div>
+        <div class="pd">Card Holder — PLA, Balck</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹342 &nbsp;=&nbsp; <b>₹342</b></div>
+      </div>
+      <div class="pr-price">₹342</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmtqu0d17sl9z1', this.checked)">
+      <div class="pr-main">
+        <div class="pn">260907</div>
+        <div class="pd">3D Printed Part — Pla, Red</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹365 &nbsp;=&nbsp; <b>₹365</b></div>
+      </div>
+      <div class="pr-price">₹365</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmtpw3ojjbqez1', this.checked)">
+      <div class="pr-main">
+        <div class="pn">260906-01</div>
+        <div class="pd">3D Printed Part — PLA, Yellow</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹285 &nbsp;=&nbsp; <b>₹285</b></div>
+      </div>
+      <div class="pr-price">₹285</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmto273pcbp04j', this.checked)">
+      <div class="pr-main">
+        <div class="pn">260905-03</div>
+        <div class="pd">Coster 2 Colour — PLA, Yellow</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹207 &nbsp;=&nbsp; <b>₹207</b></div>
+      </div>
+      <div class="pr-price">₹207</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmto1te9spbbq8', this.checked)">
+      <div class="pr-main">
+        <div class="pn">260905-02</div>
+        <div class="pd">Coaster — PLA, grey</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹126 &nbsp;=&nbsp; <b>₹126</b></div>
+      </div>
+      <div class="pr-price">₹126</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmto1j7gofyf0y', this.checked)">
+      <div class="pr-main">
+        <div class="pn">260905-01</div>
+        <div class="pd">Watch — PLA, grey</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹348 &nbsp;=&nbsp; <b>₹348</b></div>
+      </div>
+      <div class="pr-price">₹348</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmtib66yysowdz', this.checked)">
+      <div class="pr-main">
+        <div class="pn">260901-01</div>
+        <div class="pd">OUTDOOR PH STAND — PLA, OLIVE GREEN</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹73 &nbsp;=&nbsp; <b>₹73</b></div>
+      </div>
+      <div class="pr-price">₹73</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmth5czf0acbb9', this.checked)">
+      <div class="pr-main">
+        <div class="pn">260831-02</div>
+        <div class="pd">C-clapm — PLA, red</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹372 &nbsp;=&nbsp; <b>₹372</b></div>
+      </div>
+      <div class="pr-price">₹372</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmth3ymnhjrrzt', this.checked)">
+      <div class="pr-main">
+        <div class="pn">260831-01</div>
+        <div class="pd">U clamp — Pla, Red</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹406 &nbsp;=&nbsp; <b>₹406</b></div>
+      </div>
+      <div class="pr-price">₹406</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmtffahqmyn2xt', this.checked)">
+      <div class="pr-main">
+        <div class="pn">260830-01</div>
+        <div class="pd">3D Printed Part — PLA, GREY</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹340 &nbsp;=&nbsp; <b>₹340</b></div>
+      </div>
+      <div class="pr-price">₹340</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmta06s7p0stzh', this.checked)">
+      <div class="pr-main">
+        <div class="pn">260826-03</div>
+        <div class="pd">sar-1 — PETG, gray</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹116 &nbsp;=&nbsp; <b>₹116</b></div>
+      </div>
+      <div class="pr-price">₹116</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmt9ouzewaimoe', this.checked)">
+      <div class="pr-main">
+        <div class="pn">260826-002</div>
+        <div class="pd">Chopper_v1 — PLA, Black</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹336 &nbsp;=&nbsp; <b>₹336</b></div>
+      </div>
+      <div class="pr-price">₹336</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmt9nxb0qpuovb', this.checked)">
+      <div class="pr-main">
+        <div class="pn">260826-001</div>
+        <div class="pd">Chopper</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹336 &nbsp;=&nbsp; <b>₹336</b></div>
+      </div>
+      <div class="pr-price">₹336</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmt8r0psdmc0u2', this.checked)">
+      <div class="pr-main">
+        <div class="pn">260825-03</div>
+        <div class="pd">3D Printed Part</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹171 &nbsp;=&nbsp; <b>₹171</b></div>
+      </div>
+      <div class="pr-price">₹171</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmt8hev12wgrb7', this.checked)">
+      <div class="pr-main">
+        <div class="pn">260825-02</div>
+        <div class="pd">VAMSHI</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹491 &nbsp;=&nbsp; <b>₹491</b></div>
+      </div>
+      <div class="pr-price">₹491</div>
+    </label><label class="pick-row">
+      <input type="checkbox" onchange="togglePart('pmt8fv2zdor8j9', this.checked)">
+      <div class="pr-main">
+        <div class="pn">260825</div>
+        <div class="pd">3D Printed Part</div>
+        <div class="pr-line">Qty 1 &nbsp;×&nbsp; ₹613 &nbsp;=&nbsp; <b>₹613</b></div>
+      </div>
+      <div class="pr-price">₹613</div>
+    </label></div>
         </div>
       </div>
 
@@ -631,20 +2921,121 @@ tbody tr:last-child td{border-bottom:none;}
               <button class="btn btn-ghost btn-sm" style="flex:1;justify-content:center;" onclick="copyMessageText()">📋 Copy message text</button>
               <button class="btn btn-ghost btn-sm" onclick="resetMsgPreview()" title="Regenerate the auto text">↺ Reset</button>
             </div>
-            <div class="hint" id="shareStatus"></div>
+            <div class="hint" id="shareStatus">Shared.</div>
           </div>
         </div>
       </div>
 
       <!-- column 3: invoice preview -->
       <div class="invoice-preview-wrap">
-        <div id="invoiceSheet"></div>
+        <div id="invoiceSheet">
+    <div class="inv-banner">
+      <div class="inv-banner-corner"></div>
+      <div class="inv-brand-row">
+        <div class="inv-logo-badge">LD</div>
+        <div class="inv-brand-text">
+          <h2><span class="hl-blue">LD PRINT</span> <span class="hl-purple">3D</span></h2>
+          <p class="inv-tagline">3D Printing · CAD Design · Prototyping</p>
+        </div>
+      </div>
+      <div class="inv-contact-list">
+        <div class="ic-row"><svg viewBox="0 0 24 24" width="13" height="13"><path fill="currentColor" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm17.4 2.4L12 13 3.6 7.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>ldprint3d.in@gmail.com</span></div>
+        <div class="ic-row"><svg viewBox="0 0 24 24" width="13" height="13"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.3 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.9 21 3 13.1 3 3.7c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1L6.6 10.8z"></path></svg><span>+91 8682902815</span></div>
+        <div class="ic-row"><svg viewBox="0 0 24 24" width="13" height="13"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M12 22s7-7.4 7-12.6A7 7 0 0 0 5 9.4C5 14.6 12 22 12 22z"></path><circle cx="12" cy="9.4" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"></circle></svg><span>N0.2,KATTABOOMAN ST,TP NAGAR,THARAMANI,CHENNAI-600113.</span></div>
+        <div class="ic-row"><svg viewBox="0 0 24 24" width="13" height="13"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path fill="none" stroke="currentColor" stroke-width="1.5" d="M3 12h18M12 3c2.5 2.5 3.8 5.8 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.8-3.8-9S9.5 5.5 12 3z"></path></svg><span>https://ldprint3din.github.io/Clint-Calculate/</span></div>
+      </div>
+    </div>
+
+    <div class="inv-title-row">
+      <div>
+        <h1 class="inv-big-title">INVOICE</h1>
+        <div class="inv-no-badge">INV NO. &nbsp; <b>LD-2026-0043</b></div>
+      </div>
+      <div class="inv-meta-box">
+        <div class="mb-row"><span>DATE</span><b>06/12/2026</b></div>
+        
+        
+        
+        
+      </div>
+    </div>
+    
+
+    <div class="bill-to-row">
+      <div>
+        <div class="bt-badge">BILL TO:</div>
+        <div class="bt-name">M/S Sradha</div>
+        <div class="bt-contact"><svg viewBox="0 0 24 24" width="13" height="13"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.3 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.9 21 3 13.1 3 3.7c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1L6.6 10.8z"></path></svg><span>+91 96455 95153</span></div>
+        
+      </div>
+    </div>
+
+    <div class="inv-items">
+      <div class="inv-items-head">
+        <div class="col-c">S.NO</div><div>DESCRIPTION</div><div class="col-c">QTY</div>
+        <div class="col-c">MATERIAL</div><div class="col-c">COLOUR</div>
+        <div class="col-r">UNIT PRICE (₹)</div><div class="col-r">TOTAL (₹)</div>
+      </div>
+      <div class="inv-item-row">
+      <div class="col-c">1</div>
+      <div><b>261206-03</b><div class="item-desc">hourglass_waist_piece_tubeOD75_end80</div></div>
+      <div class="col-c">1</div>
+      <div class="col-c">PLA</div>
+      <div class="col-c"><span class="swatch" style="background:#E53935;"></span>Red</div>
+      <div class="col-r">237.00</div>
+      <div class="col-r">237.00</div>
+    </div>
+    </div>
+
+    <div class="inv-note-box"><svg viewBox="0 0 24 24" width="14" height="14"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"></circle><circle cx="12" cy="8.2" r="1" fill="currentColor"></circle><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 11v6"></path></svg><div><b>NOTE:</b> Payment to be done at the time delivery.</div></div>
+
+    <div class="inv-totals">
+      <div class="row"><span>Subtotal</span><span>₹237</span></div>
+      
+      <div class="row"><span>GST (0%)</span><span>₹0</span></div>
+      
+      
+      <div class="row grand-total"><span>TOTAL AMOUNT</span><span>₹237</span></div>
+      
+    </div>
+
+    
+    <div class="inv-payment">
+      <div class="ip-title">Payment Details</div>
+      <div class="ip-grid">
+        <div class="ip-text">
+          <div>Account Name: PETER PAUL RAJ</div>
+          <div>Bank: Punjab National Bank</div>
+          <div>A/C No: 2510000400161967</div>
+          <div>IFSC: PUNB0251000</div>
+          <div>UPI ID: peter.d@ptyes</div>
+        </div>
+        <div class="ip-qr-block"><img class="ip-qr" src="./LD PRINT 3D — Cost Calculator &amp; Billing_files/saved_resource" alt="Scan to pay" crossorigin="anonymous"><div class="ip-qr-label">Scan to Pay</div></div>
+      </div>
+    </div>
+
+    <div class="inv-strip">
+      <div class="strip-item"><svg viewBox="0 0 24 24" width="16" height="16"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M12 7v5l3.5 2"></path></svg><div><b>Estimated Production</b><span>1 day</span></div></div>
+      <div class="strip-item"><svg viewBox="0 0 24 24" width="16" height="16"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8 12.5l2.5 2.5L16 9.5"></path></svg><div><b>Quality Assurance</b><span>High-quality prints, precision checked</span></div></div>
+      <div class="strip-item"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M2 7h11v9H2zM13 10h4l4 3.5V16h-8z"></path><circle cx="6.5" cy="18" r="1.6" fill="none" stroke="currentColor" stroke-width="1.4"></circle><circle cx="17" cy="18" r="1.6" fill="none" stroke="currentColor" stroke-width="1.4"></circle></svg><div><b>Thank You</b><span>We appreciate your business</span></div></div>
+    </div>
+    
+
+    <div class="inv-footer-strip">
+      <div>Turning ideas into reality, layer by layer.</div>
+      <div class="footer-socials">
+        <span>WhatsApp: https://wa.me/message/TVCFR7BPVSAFH1</span>
+        
+        <span>IG: ldprint_3d</span>
+      </div>
+    </div>
+  </div>
       </div>
     </div>
   </div>
 
   <!-- ===================== TRANSACTIONS VIEW ===================== -->
-  <div id="viewTx" class="view">
+  <div id="viewTx" class="view active">
     <div class="panel-head">
       <div>
         <span class="eyebrow">Transactions</span>
@@ -655,22 +3046,22 @@ tbody tr:last-child td{border-bottom:none;}
     <div class="console">
       <div class="readout">
         <span class="label">Proformas issued</span>
-        <span class="value" id="txPfCount">0</span>
+        <span class="value" id="txPfCount">2</span>
       </div>
       <div class="console-divider"></div>
       <div class="readout">
         <span class="label">Invoices issued</span>
-        <span class="value" id="txInvCount">0</span>
+        <span class="value" id="txInvCount">5</span>
       </div>
       <div class="console-divider"></div>
       <div class="readout">
         <span class="label">Next proforma no.</span>
-        <span class="value" id="txNextPf" style="font-size:16px;">—</span>
+        <span class="value" id="txNextPf" style="font-size:16px;">PI-2026-0039</span>
       </div>
       <div class="console-divider"></div>
       <div class="readout">
         <span class="label">Next invoice no.</span>
-        <span class="value" id="txNextInv" style="font-size:16px;">—</span>
+        <span class="value" id="txNextInv" style="font-size:16px;">LD-2026-0043</span>
       </div>
     </div>
 
@@ -727,7 +3118,12 @@ tbody tr:last-child td{border-bottom:none;}
     <div class="panel-head" style="margin-top:22px;">
       <h2 style="font-size:14px;">Job tracker</h2>
     </div>
-    <div id="txActionBar" class="action-bar"></div>
+    <div id="txActionBar" class="action-bar">
+      <span class="act-chip act-approval">1 awaiting confirmation</span>
+      <span class="act-chip act-toinvoice">0 in production</span>
+      <span class="act-chip act-delayed">0 ready for delivery</span>
+      <span class="act-chip act-toinvoice">0 awaiting invoice</span>
+      <span class="act-chip act-unpaid">1 unpaid invoices</span></div>
     <div class="search-row">
       <input type="text" id="txSearch" placeholder="Search by number or customer…" oninput="renderTransactions()">
     </div>
@@ -747,7 +3143,161 @@ tbody tr:last-child td{border-bottom:none;}
               <th class="al">Actions</th>
             </tr>
           </thead>
-          <tbody id="txBody"></tbody>
+          <tbody id="txBody"><tr>
+      <td class="al">06/12/2026</td>
+      <td class="al">
+      
+      <div style="margin-top:3px;"><span class="doc-tag doc-inv">INV</span> <span class="part-no">LD-2026-0042</span></div></td>
+      <td class="al">M/S Sradha</td>
+      <td class="al"><input type="text" class="tx-note-input" value="" placeholder="Add a note…" onchange="updateTxNote('pmxc1h2v7pv1ke','invoice', this.value)"></td>
+      <td class="al">
+        <select class="prod-status-select ps-invoice" onchange="updateProdStatus('pmxc1h2v7pv1ke','invoice', this.value)">
+          <option value="none">— Set stage —</option><option value="order">Order</option><option value="proforma">Proforma</option><option value="confirmed">Confirmed</option><option value="production">In Production</option><option value="ready">Ready</option><option value="delivered">Delivered</option><option value="invoice" selected="">Invoice</option><option value="payment">Payment</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option>
+        </select>
+      </td>
+      <td class="al muted-cell">Send invoice / follow up on payment</td>
+      <td>₹237</td>
+      <td class="al"><span class="status-pill status-balance">Due ₹237</span></td>
+      <td class="al"><div class="row-actions">
+        
+        <button class="btn btn-ghost btn-sm" onclick="viewFromTransactions('pmxc1h2v7pv1ke','invoice')">INV</button>
+        
+        <button class="btn btn-ghost btn-sm" onclick="openPaymentModal('pmxc1h2v7pv1ke')">💳</button>
+        <button class="btn btn-ghost btn-sm" onclick="openFullJobForm('','pmxc1h2v7pv1ke')" title="Full summary">⛶ Full</button>
+      </div></td>
+    </tr><tr>
+      <td class="al">06/12/2026</td>
+      <td class="al">
+      <div><span class="doc-tag doc-pf">PI</span> <span class="part-no">PI-2026-0038</span></div>
+      </td>
+      <td class="al">M/S Abhilash</td>
+      <td class="al"><input type="text" class="tx-note-input" value="" placeholder="Add a note…" onchange="updateTxNote('pmxbr8j0b64x6d','proforma', this.value)"></td>
+      <td class="al">
+        <select class="prod-status-select ps-proforma" onchange="updateProdStatus('pmxbr8j0b64x6d','proforma', this.value)">
+          <option value="none">— Set stage —</option><option value="order">Order</option><option value="proforma" selected="">Proforma</option><option value="confirmed">Confirmed</option><option value="production">In Production</option><option value="ready">Ready</option><option value="delivered">Delivered</option><option value="invoice">Invoice</option><option value="payment">Payment</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option>
+        </select>
+      </td>
+      <td class="al muted-cell">Follow up for confirmation</td>
+      <td>₹6,032</td>
+      <td class="al"><span class="status-pill status-estimate">Not Invoiced</span></td>
+      <td class="al"><div class="row-actions">
+        <button class="btn btn-ghost btn-sm" onclick="viewFromTransactions('pmxbr8j0b64x6d','proforma')">PI</button>
+        
+        <button class="btn btn-ghost btn-sm" onclick="convertProformaToInvoice('pmxbr8j0b64x6d');switchMode('bill');">→ Invoice</button>
+        
+        <button class="btn btn-ghost btn-sm" onclick="openFullJobForm('pmxbr8j0b64x6d','')" title="Full summary">⛶ Full</button>
+      </div></td>
+    </tr><tr>
+      <td class="al">06/12/2026</td>
+      <td class="al">
+      <div><span class="doc-tag doc-pf">PI</span> <span class="part-no">PI-2026-0037</span></div>
+      </td>
+      <td class="al">M/S Sradha</td>
+      <td class="al"><input type="text" class="tx-note-input" value="" placeholder="Add a note…" onchange="updateTxNote('pmxbo4gtytguv3','proforma', this.value)"></td>
+      <td class="al">
+        <select class="prod-status-select ps-cancelled" onchange="updateProdStatus('pmxbo4gtytguv3','proforma', this.value)">
+          <option value="none">— Set stage —</option><option value="order">Order</option><option value="proforma">Proforma</option><option value="confirmed">Confirmed</option><option value="production">In Production</option><option value="ready">Ready</option><option value="delivered">Delivered</option><option value="invoice">Invoice</option><option value="payment">Payment</option><option value="completed">Completed</option><option value="cancelled" selected="">Cancelled</option>
+        </select>
+      </td>
+      <td class="al muted-cell">—</td>
+      <td>₹234</td>
+      <td class="al"><span class="status-pill status-cancelled">Cancelled</span></td>
+      <td class="al"><div class="row-actions">
+        <button class="btn btn-ghost btn-sm" onclick="viewFromTransactions('pmxbo4gtytguv3','proforma')">PI</button>
+        
+        <button class="btn btn-ghost btn-sm" onclick="convertProformaToInvoice('pmxbo4gtytguv3');switchMode('bill');">→ Invoice</button>
+        
+        <button class="btn btn-ghost btn-sm" onclick="openFullJobForm('pmxbo4gtytguv3','')" title="Full summary">⛶ Full</button>
+      </div></td>
+    </tr><tr>
+      <td class="al">06/12/2026</td>
+      <td class="al">
+      
+      <div style="margin-top:3px;"><span class="doc-tag doc-inv">INV</span> <span class="part-no">LD-2026-0041</span></div></td>
+      <td class="al">M/S Thejus Sabu</td>
+      <td class="al"><input type="text" class="tx-note-input" value="" placeholder="Add a note…" onchange="updateTxNote('pmxbh6yc4xwe4s','invoice', this.value)"></td>
+      <td class="al">
+        <select class="prod-status-select ps-completed" onchange="updateProdStatus('pmxbh6yc4xwe4s','invoice', this.value)">
+          <option value="none">— Set stage —</option><option value="order">Order</option><option value="proforma">Proforma</option><option value="confirmed">Confirmed</option><option value="production">In Production</option><option value="ready">Ready</option><option value="delivered">Delivered</option><option value="invoice">Invoice</option><option value="payment">Payment</option><option value="completed" selected="">Completed</option><option value="cancelled">Cancelled</option>
+        </select>
+      </td>
+      <td class="al muted-cell">—</td>
+      <td>₹214</td>
+      <td class="al"><span class="status-pill status-paid">Paid</span></td>
+      <td class="al"><div class="row-actions">
+        
+        <button class="btn btn-ghost btn-sm" onclick="viewFromTransactions('pmxbh6yc4xwe4s','invoice')">INV</button>
+        
+        <button class="btn btn-ghost btn-sm" onclick="openPaymentModal('pmxbh6yc4xwe4s')">💳</button>
+        <button class="btn btn-ghost btn-sm" onclick="openFullJobForm('','pmxbh6yc4xwe4s')" title="Full summary">⛶ Full</button>
+      </div></td>
+    </tr><tr>
+      <td class="al">05/12/2026</td>
+      <td class="al">
+      
+      <div style="margin-top:3px;"><span class="doc-tag doc-inv">INV</span> <span class="part-no">LD-2026-0040</span></div></td>
+      <td class="al">M/S vamshi</td>
+      <td class="al"><input type="text" class="tx-note-input" value="" placeholder="Add a note…" onchange="updateTxNote('pmxai0gq57uxds','invoice', this.value)"></td>
+      <td class="al">
+        <select class="prod-status-select ps-completed" onchange="updateProdStatus('pmxai0gq57uxds','invoice', this.value)">
+          <option value="none">— Set stage —</option><option value="order">Order</option><option value="proforma">Proforma</option><option value="confirmed">Confirmed</option><option value="production">In Production</option><option value="ready">Ready</option><option value="delivered">Delivered</option><option value="invoice">Invoice</option><option value="payment">Payment</option><option value="completed" selected="">Completed</option><option value="cancelled">Cancelled</option>
+        </select>
+      </td>
+      <td class="al muted-cell">—</td>
+      <td>₹198</td>
+      <td class="al"><span class="status-pill status-paid">Paid</span></td>
+      <td class="al"><div class="row-actions">
+        
+        <button class="btn btn-ghost btn-sm" onclick="viewFromTransactions('pmxai0gq57uxds','invoice')">INV</button>
+        
+        <button class="btn btn-ghost btn-sm" onclick="openPaymentModal('pmxai0gq57uxds')">💳</button>
+        <button class="btn btn-ghost btn-sm" onclick="openFullJobForm('','pmxai0gq57uxds')" title="Full summary">⛶ Full</button>
+      </div></td>
+    </tr><tr>
+      <td class="al">05/12/2026</td>
+      <td class="al">
+      
+      <div style="margin-top:3px;"><span class="doc-tag doc-inv">INV</span> <span class="part-no">LD-2026-0039</span></div></td>
+      <td class="al">M/S Thejus Sabu</td>
+      <td class="al"><input type="text" class="tx-note-input" value="" placeholder="Add a note…" onchange="updateTxNote('pmxac4z1lfd7rc','invoice', this.value)"></td>
+      <td class="al">
+        <select class="prod-status-select ps-cancelled" onchange="updateProdStatus('pmxac4z1lfd7rc','invoice', this.value)">
+          <option value="none">— Set stage —</option><option value="order">Order</option><option value="proforma">Proforma</option><option value="confirmed">Confirmed</option><option value="production">In Production</option><option value="ready">Ready</option><option value="delivered">Delivered</option><option value="invoice">Invoice</option><option value="payment">Payment</option><option value="completed">Completed</option><option value="cancelled" selected="">Cancelled</option>
+        </select>
+      </td>
+      <td class="al muted-cell">—</td>
+      <td>₹262</td>
+      <td class="al"><span class="status-pill status-cancelled">Cancelled</span></td>
+      <td class="al"><div class="row-actions">
+        
+        <button class="btn btn-ghost btn-sm" onclick="viewFromTransactions('pmxac4z1lfd7rc','invoice')">INV</button>
+        
+        <button class="btn btn-ghost btn-sm" onclick="openPaymentModal('pmxac4z1lfd7rc')">💳</button>
+        <button class="btn btn-ghost btn-sm" onclick="openFullJobForm('','pmxac4z1lfd7rc')" title="Full summary">⛶ Full</button>
+      </div></td>
+    </tr><tr>
+      <td class="al">04/12/2026</td>
+      <td class="al">
+      
+      <div style="margin-top:3px;"><span class="doc-tag doc-inv">INV</span> <span class="part-no">LD-2026-0038</span></div></td>
+      <td class="al">M/S</td>
+      <td class="al"><input type="text" class="tx-note-input" value="" placeholder="Add a note…" onchange="updateTxNote('pmx8hzxhbtvoft','invoice', this.value)"></td>
+      <td class="al">
+        <select class="prod-status-select ps-completed" onchange="updateProdStatus('pmx8hzxhbtvoft','invoice', this.value)">
+          <option value="none">— Set stage —</option><option value="order">Order</option><option value="proforma">Proforma</option><option value="confirmed">Confirmed</option><option value="production">In Production</option><option value="ready">Ready</option><option value="delivered">Delivered</option><option value="invoice">Invoice</option><option value="payment">Payment</option><option value="completed" selected="">Completed</option><option value="cancelled">Cancelled</option>
+        </select>
+      </td>
+      <td class="al muted-cell">—</td>
+      <td>₹982</td>
+      <td class="al"><span class="status-pill status-paid">Paid</span></td>
+      <td class="al"><div class="row-actions">
+        
+        <button class="btn btn-ghost btn-sm" onclick="viewFromTransactions('pmx8hzxhbtvoft','invoice')">INV</button>
+        
+        <button class="btn btn-ghost btn-sm" onclick="openPaymentModal('pmx8hzxhbtvoft')">💳</button>
+        <button class="btn btn-ghost btn-sm" onclick="openFullJobForm('','pmx8hzxhbtvoft')" title="Full summary">⛶ Full</button>
+      </div></td>
+    </tr></tbody>
         </table>
       </div>
     </div>
@@ -758,7 +3308,7 @@ tbody tr:last-child td{border-bottom:none;}
 <!-- ===================== PART MODAL ===================== -->
 <div class="modal-backdrop no-print" id="partModalBackdrop">
   <div class="modal">
-    <h3 id="partModalTitle">Add Part</h3>
+    <h3 id="partModalTitle">Edit Part</h3>
     <p class="modal-sub">Enter batch details — costs and selling price are calculated automatically.</p>
     <div class="form-grid">
       <div class="field"><label>Date</label><input type="date" id="fDate"></div>
@@ -768,8 +3318,8 @@ tbody tr:last-child td{border-bottom:none;}
         <label>Material</label>
         <input type="text" id="fMaterial" list="materialOptions" placeholder="e.g. PLA">
         <datalist id="materialOptions">
-          <option value="PLA"><option value="PETG"><option value="ABS"><option value="TPU"><option value="Resin"><option value="Nylon">
-        </datalist>
+          <option value="PLA"></option><option value="PETG"></option><option value="ABS"></option><option value="TPU"></option><option value="Resin"></option><option value="Nylon">
+        </option></datalist>
       </div>
       <div class="field"><label>Colour</label><input type="text" id="fColour" placeholder="e.g. Red"></div>
       <div class="field span2"><label>Overall size (L×W×H mm)</label><input type="text" id="fDimensions" placeholder="e.g. 150x150x150"></div>
@@ -836,10 +3386,10 @@ tbody tr:last-child td{border-bottom:none;}
 <div class="modal-backdrop no-print" id="paymentModalBackdrop">
   <div class="modal">
     <h3>Record Payment</h3>
-    <p class="modal-sub" id="paymentModalSub">Add or reduce a payment against this invoice.</p>
+    <p class="modal-sub" id="paymentModalSub">LD-2026-0041 — M/S Thejus Sabu</p>
     <div class="form-grid">
-      <div class="field"><label>Grand Total</label><input type="text" id="pmGrandTotal" disabled></div>
-      <div class="field"><label>Total Paid So Far</label><input type="text" id="pmAlreadyPaid" disabled></div>
+      <div class="field"><label>Grand Total</label><input type="text" id="pmGrandTotal" disabled=""></div>
+      <div class="field"><label>Total Paid So Far</label><input type="text" id="pmAlreadyPaid" disabled=""></div>
       <div class="field"><label>Action</label>
         <select id="pmType">
           <option value="add">Add Payment</option>
@@ -851,9 +3401,9 @@ tbody tr:last-child td{border-bottom:none;}
         <input type="checkbox" id="pmShowOnInvoice" style="width:16px;height:16px;accent-color:var(--amber);">
         <label style="margin:0;text-transform:none;font-weight:500;font-size:12.5px;color:var(--text);">Also show this on the printed invoice (updates Advance Paid / Balance Due there)</label>
       </div>
-      <div class="field span2"><label>New Balance Due</label><input type="text" id="pmNewBalance" disabled></div>
+      <div class="field span2"><label>New Balance Due</label><input type="text" id="pmNewBalance" disabled=""></div>
     </div>
-    <p class="hint" id="pmHint" style="margin:6px 2px 0;"></p>
+    <p class="hint" id="pmHint" style="margin:6px 2px 0;">This is tracked internally only — the printed invoice will not change.</p>
     <div class="modal-footer">
       <button class="btn btn-ghost" onclick="closePaymentModal()">Cancel</button>
       <button class="btn btn-primary" onclick="savePayment()">Save Payment</button>
@@ -929,6 +3479,7 @@ let cloudDb = null;
 let cloudAuth = null;
 let cloudPin = null;
 let cloudSaving = false;
+let cloudPending = false;
 try{
   if(window.firebase){
     firebase.initializeApp(firebaseConfig);
@@ -995,6 +3546,71 @@ if(cloudAuth){
   loadAll();
 }
 
+
+/* ===================== MERGE ENGINE (never overwrite — combine local + folder + cloud) =====================
+   Records are matched by their unique id. Same id in two places -> the most recently edited copy wins.
+   Different ids but the SAME invoice / PI number -> both are kept, tagged with where they came from,
+   and the Transactions page shows them together with a separator. */
+const _recSnap = new Map();
+function stampUpdated(list){
+  list.forEach(r=>{
+    if(!r || !r.id) return;
+    const {updatedAt, ...rest} = r;
+    const j = JSON.stringify(rest);
+    if(_recSnap.has(r.id) && _recSnap.get(r.id) !== j) r.updatedAt = Date.now();
+    _recSnap.set(r.id, j);
+  });
+}
+function _recTime(r){ return r.updatedAt || r.createdAt || 0; }
+function mergeById(current, incoming, label, numbered){
+  const out = Array.isArray(current) ? current.slice() : [];
+  if(!Array.isArray(incoming)) return {list:out, added:0, clashes:0};
+  const byId = new Map(out.map((r,i)=>[r.id, i]));
+  let added = 0, clashes = 0;
+  incoming.forEach(r=>{
+    if(!r) return;
+    if(r.id && byId.has(r.id)){
+      const i = byId.get(r.id);
+      if(JSON.stringify(out[i]) !== JSON.stringify(r) && _recTime(r) > _recTime(out[i])) out[i] = r;
+      return;
+    }
+    if(numbered && r.number){
+      const twin = out.find(o=>o.number === r.number && o.docType === r.docType && o.id !== r.id);
+      if(twin){ twin._origin = twin._origin || 'Other copy'; r._origin = label; clashes++; }
+    }
+    out.push(r); added++;
+    if(r.id) byId.set(r.id, out.length-1);
+  });
+  return {list:out, added, clashes};
+}
+function mergeIncomingData(data, label){
+  if(!data) return 0;
+  let changes = 0;
+  const m1 = mergeById(parts, data.parts, label, false);               parts = m1.list;
+  const m2 = mergeById(invoices, data.invoices, label, true);          invoices = m2.list;
+  const m3 = mergeById(proformas, data.proformas, label, true);        proformas = m3.list;
+  const m4 = mergeById(cancelledDocs, data.cancelledDocs, label, false); cancelledDocs = m4.list;
+  changes = m1.added + m2.added + m3.added + m4.added;
+  if(data.settings){
+    const inc = data.settings;
+    const keepSeq = { invoiceSeq: Math.max(settings.invoiceSeq||1, inc.invoiceSeq||1),
+                      proformaSeq: Math.max(settings.proformaSeq||1, inc.proformaSeq||1) };
+    // existing settings win for ordinary fields; fill in anything missing from the other copy
+    Object.keys(inc).forEach(k=>{ if(settings[k] === undefined || settings[k] === '') settings[k] = inc[k]; });
+    Object.assign(settings, keepSeq);
+  }
+  return changes;
+}
+async function persistMerged(){
+  await kvSet('ld3d-parts', JSON.stringify(parts));
+  await kvSet('ld3d-invoices', JSON.stringify(invoices));
+  await kvSet('ld3d-proformas', JSON.stringify(proformas));
+  await kvSet('ld3d-cancelled', JSON.stringify(cancelledDocs));
+  await kvSet('ld3d-settings', JSON.stringify(settings));
+  if(dirHandle) await writeAllToFolder();
+  await writeCloud();
+}
+
 function cloudDocRef(pin){ return cloudDb.collection('ld3d_business').doc(pin); }
 function updateCloudStatus(connected){
   const btn = document.getElementById('cloudBtn');
@@ -1009,12 +3625,7 @@ async function initCloudStatus(){
   try{
     const doc = await cloudDocRef(savedPin).get();
     if(doc.exists){
-      const data = doc.data();
-      if(data.parts) parts = data.parts;
-      if(data.invoices) invoices = data.invoices;
-      if(data.proformas) proformas = data.proformas;
-      if(data.cancelledDocs) cancelledDocs = data.cancelledDocs;
-      if(data.settings) settings = Object.assign(settings, data.settings);
+      mergeIncomingData(doc.data(), 'Cloud');
       renderAll();
     }
     cloudPin = savedPin;
@@ -1022,7 +3633,8 @@ async function initCloudStatus(){
   }catch(e){ console.error('Cloud reconnect failed', e); }
 }
 async function writeCloud(){
-  if(!cloudDb || !cloudPin || cloudSaving) return;
+  if(!cloudDb || !cloudPin) return;
+  if(cloudSaving){ cloudPending = true; return; }
   cloudSaving = true;
   try{
     await cloudDocRef(cloudPin).set({
@@ -1031,6 +3643,7 @@ async function writeCloud(){
     });
   }catch(e){ console.error('Cloud write failed', e); }
   cloudSaving = false;
+  if(cloudPending){ cloudPending = false; writeCloud(); }
 }
 // If a save happened while offline, the write above silently fails.
 // Once the browser reports connectivity again, push the current state up automatically.
@@ -1054,15 +3667,9 @@ async function connectCloudFromModal(){
     const doc = await cloudDocRef(pin).get();
     if(doc.exists){
       const data = doc.data();
-      const ok = confirm('This PIN already has data saved in the cloud. Load it now? (This will replace what you currently see on this device.)\n\nClick Cancel to instead upload what\'s on THIS device and overwrite the cloud copy.');
-      if(ok){
-        if(data.parts) parts = data.parts;
-        if(data.invoices) invoices = data.invoices;
-        if(data.proformas) proformas = data.proformas;
-        if(data.cancelledDocs) cancelledDocs = data.cancelledDocs;
-        if(data.settings) settings = Object.assign(settings, data.settings);
-        renderAll();
-      }
+      const n = mergeIncomingData(data, 'Cloud');
+      renderAll();
+      alert('Cloud data merged with this device — nothing was overwritten.' + (n ? `\n${n} record(s) were added from the cloud.` : ''));
     }
     cloudPin = pin;
     localStorage.setItem('ld3d-cloud-pin', pin);
@@ -1135,11 +3742,14 @@ async function writeAllToFolder(){
   await writeFile('settings.json', settings);
 }
 async function loadFromFolder(){
-  const p = await readFile('parts.json'); if(p) parts = p;
-  const i = await readFile('invoices.json'); if(i) invoices = i;
-  const pf = await readFile('proformas.json'); if(pf) proformas = pf;
-  const cx = await readFile('cancelled.json'); if(cx) cancelledDocs = cx;
-  const s = await readFile('settings.json'); if(s) settings = Object.assign(settings, s);
+  const data = {
+    parts: await readFile('parts.json'),
+    invoices: await readFile('invoices.json'),
+    proformas: await readFile('proformas.json'),
+    cancelledDocs: await readFile('cancelled.json'),
+    settings: await readFile('settings.json')
+  };
+  mergeIncomingData(data, 'Data folder');
   renderAll();
 }
 function updateFolderStatus(connected, needsReconnect){
@@ -1162,12 +3772,8 @@ async function connectFolder(){
     // If Cloud Sync is already connected, treat the cloud as the source of truth: write
     // the current (cloud-loaded) data INTO the folder, rather than reading the folder's
     // possibly older/empty files and overwriting good data already in memory.
-    if(cloudPin){
-      await writeAllToFolder();
-    } else {
-      await loadFromFolder();
-      await writeAllToFolder();
-    }
+    await loadFromFolder();      // merge folder files into what is already loaded
+    await writeAllToFolder();    // then save the combined data back
     updateFolderStatus(true);
   }catch(e){ /* user cancelled the picker */ }
 }
@@ -1181,11 +3787,8 @@ async function folderBtnClick(){
       if(perm !== 'granted') perm = await handle.requestPermission({mode:'readwrite'});
       if(perm === 'granted'){
         dirHandle = handle;
-        if(cloudPin){
-          await writeAllToFolder(); // cloud is already the source of truth — refresh the folder to match it
-        } else {
-          await loadFromFolder();
-        }
+        await loadFromFolder();
+        await writeAllToFolder();
         updateFolderStatus(true);
         return;
       }
@@ -1250,8 +3853,11 @@ async function loadAll(){
   }catch(e){}
   document.getElementById('printerCountInput').value = settings.printerCount || 1;
   renderAll();
-  await initFolderStatus(); // if a folder was connected before, this will override with its data
-  await initCloudStatus(); // if a cloud PIN was connected before, this will override with its data
+  await initFolderStatus(); // merges the folder's data in (never replaces)
+  await initCloudStatus();  // merges the cloud's data in (never replaces)
+  stampUpdated(invoices); stampUpdated(proformas);
+  await persistMerged();    // write the combined data back to device, folder and cloud
+  renderAll();
 }
 async function savePartsToStorage(){
   await kvSet('ld3d-parts', JSON.stringify(parts));
@@ -1259,11 +3865,13 @@ async function savePartsToStorage(){
   writeCloud();
 }
 async function saveInvoicesToStorage(){
+  stampUpdated(invoices);
   await kvSet('ld3d-invoices', JSON.stringify(invoices));
   if(dirHandle) writeFile('invoices.json', invoices);
   writeCloud();
 }
 async function saveProformasToStorage(){
+  stampUpdated(proformas);
   await kvSet('ld3d-proformas', JSON.stringify(proformas));
   if(dirHandle) writeFile('proformas.json', proformas);
   writeCloud();
@@ -2269,12 +4877,35 @@ function renderTransactions(){
   }
   jobs.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
 
+  // --- duplicate numbers (same invoice / PI number saved separately on device & cloud) ---
+  const numCount = {};
+  const bump = (t,n)=>{ if(!n) return; const k=t+'|'+n; numCount[k]=(numCount[k]||0)+1; };
+  invoices.forEach(r=>bump('INV',r.number)); proformas.forEach(r=>bump('PI',r.number));
+  const dupKeysOf = j=>{
+    const ks=[];
+    if(j.invoice && numCount['INV|'+j.invoice.number]>1) ks.push(j.invoice.number);
+    if(j.proforma && numCount['PI|'+j.proforma.number]>1) ks.push(j.proforma.number);
+    return ks;
+  };
+  const dupGroups = new Map(); const ordered = []; const placed = new Set();
+  jobs.forEach(j=>{ const k=dupKeysOf(j)[0]; if(k){ if(!dupGroups.has(k)) dupGroups.set(k,[]); dupGroups.get(k).push(j); } });
+  jobs.forEach(j=>{
+    if(placed.has(j)) return;
+    const k = dupKeysOf(j)[0];
+    if(k){ const g = dupGroups.get(k); g.forEach(x=>placed.add(x)); ordered.push({group:k, items:g}); }
+    else { placed.add(j); ordered.push({single:j}); }
+  });
+  const dupBadge = (j)=>{
+    const o = (j.invoice && j.invoice._origin) || (j.proforma && j.proforma._origin) || '';
+    return `<div class="dup-badge">⚠ Duplicate number${o ? ' · from ' + escapeHtml(o) : ''}</div>`;
+  };
+
   const body = document.getElementById('txBody');
   if(jobs.length === 0){
     body.innerHTML = `<tr class="empty-row"><td colspan="9">No jobs ${q?'match your search':'yet'}.</td></tr>`;
     return;
   }
-  body.innerHTML = jobs.map(job=>{
+  const rowHtml = (job, isDup)=>{
     if(job.kind === 'cancelled'){
       const c = job.cancelled;
       return `<tr>
@@ -2325,9 +4956,9 @@ function renderTransactions(){
         <button class="btn btn-ghost btn-sm" onclick="openFullJobForm('${job.proforma?job.proforma.id:''}','${job.invoice?job.invoice.id:''}')" title="Full summary">⛶ Full</button>
       </div>`;
 
-    return `<tr>
+    return `<tr class="${isDup ? 'tx-dup-row' : ''}">
       <td class="al">${fmtDateDMY(p.date)}</td>
-      <td class="al">${docsHtml}</td>
+      <td class="al">${docsHtml}${isDup ? dupBadge(job) : ''}</td>
       <td class="al">${escapeHtml(p.customer||'—')}</td>
       <td class="al"><input type="text" class="tx-note-input" value="${escapeHtml(p.internalNote||'')}" placeholder="Add a note…" onchange="updateTxNote('${targetId}','${targetKind}', this.value)"></td>
       <td class="al">
@@ -2340,6 +4971,12 @@ function renderTransactions(){
       <td class="al">${payHtml}</td>
       <td class="al">${actionsHtml}</td>
     </tr>`;
+  };
+  body.innerHTML = ordered.map(o=>{
+    if(o.single) return rowHtml(o.single, false);
+    const head = `<tr class="tx-sep"><td colspan="9">⚠ Same number found in 2 saved copies — <b>${escapeHtml(o.group)}</b>. Both are kept; check which one is correct (open each with INV / PI).</td></tr>`;
+    const foot = `<tr class="tx-sep-end"><td colspan="9"></td></tr>`;
+    return head + o.items.map(j=>rowHtml(j,true)).join('') + foot;
   }).join('');
 }
 function updateProdStatus(id, kind, value){
@@ -2568,5 +5205,26 @@ function renderAll(){
 /* loadAll() is triggered by onAuthStateChanged once signed in — not called unconditionally here,
    so no app data loads until a real login succeeds. */
 </script>
-</body>
-</html>
+
+
+<harper-render-box popover="manual" style="pointer-events: none; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; visibility: hidden !important;"><template shadowrootmode="open"><div></div></template></harper-render-box></body><grammarly-desktop-integration data-grammarly-shadow-root="true" style="visibility: visible !important;"><template shadowrootmode="open"><style>
+      div.grammarly-desktop-integration {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+        -moz-user-select: none;
+        -webkit-user-select: none;
+        -ms-user-select:none;
+        user-select:none;
+      }
+
+      div.grammarly-desktop-integration:before {
+        content: attr(data-content);
+      }
+    </style><div aria-label="grammarly-integration" role="group" tabindex="-1" class="grammarly-desktop-integration" data-content="{&quot;mode&quot;:&quot;limited&quot;,&quot;isActive&quot;:false,&quot;isUserDisabled&quot;:false}"></div></template></grammarly-desktop-integration></html>
