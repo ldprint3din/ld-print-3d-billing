@@ -3611,6 +3611,13 @@ function mergeIncomingData(data, label){
     Object.keys(inc).forEach(k=>{ if(settings[k] === undefined || settings[k] === '') settings[k] = inc[k]; });
     Object.assign(settings, keepSeq);
   }
+  // Deleted jobs: remember their ids (both copies' lists combined) and drop them everywhere,
+  // so a job deleted on one copy is not brought back by merging with the other copy.
+  const tomb = Object.assign({}, (data.settings && data.settings.deletedIds) || {}, settings.deletedIds || {});
+  settings.deletedIds = tomb;
+  const keep = r => !(r && r.id && tomb[r.id]);
+  parts = parts.filter(keep); invoices = invoices.filter(keep);
+  proformas = proformas.filter(keep); cancelledDocs = cancelledDocs.filter(keep);
   return changes;
 }
 async function persistMerged(){
@@ -4929,7 +4936,7 @@ function renderTransactions(){
         <td class="al">—</td>
         <td>—</td>
         <td class="al">—</td>
-        <td class="al">—</td>
+        <td class="al"><div class="row-actions"><button class="btn btn-danger-ghost btn-sm" onclick="deleteJob('','','${c.id}')" title="Delete entry">🗑</button></div></td>
       </tr>`;
     }
     const p = jobPrimary(job);
@@ -4966,6 +4973,7 @@ function renderTransactions(){
         ${(job.proforma && !job.invoice) ? `<button class="btn btn-ghost btn-sm" onclick="convertProformaToInvoice('${job.proforma.id}');switchMode('bill');">→ Invoice</button>` : ''}
         ${job.invoice ? `<button class="btn btn-ghost btn-sm" onclick="openPaymentModal('${job.invoice.id}')">💳</button>` : ''}
         <button class="btn btn-ghost btn-sm" onclick="openFullJobForm('${job.proforma?job.proforma.id:''}','${job.invoice?job.invoice.id:''}')" title="Full summary">⛶ Full</button>
+        <button class="btn btn-danger-ghost btn-sm" onclick="deleteJob('${job.proforma?job.proforma.id:''}','${job.invoice?job.invoice.id:''}','')" title="Delete job">🗑</button>
       </div>`;
 
     return `<tr class="${isDup ? 'tx-dup-row' : ''}">
@@ -4990,6 +4998,23 @@ function renderTransactions(){
     const foot = `<tr class="tx-sep-end"><td colspan="9"></td></tr>`;
     return head + o.items.map(j=>rowHtml(j,true)).join('') + foot;
   }).join('');
+}
+function deleteJob(pfId, invId, cxId){
+  const pf = pfId ? proformas.find(r=>r.id===pfId) : null;
+  const inv = invId ? invoices.find(r=>r.id===invId) : null;
+  const cx = cxId ? cancelledDocs.find(r=>r.id===cxId) : null;
+  const names = [pf && 'PI ' + pf.number, inv && 'Invoice ' + inv.number, cx && 'Cancelled ' + cx.number].filter(Boolean).join(' + ');
+  if(!names) return;
+  const cust = (inv || pf || {}).customer;
+  if(!confirm(`Delete this job permanently?\n\n${names}${cust ? '\nCustomer: ' + cust : ''}\n\nThis removes it from this device, the data folder and the cloud. It cannot be undone.`)) return;
+  settings.deletedIds = settings.deletedIds || {};
+  const now = Date.now();
+  if(pf){ settings.deletedIds[pf.id] = now; proformas = proformas.filter(r=>r.id!==pf.id); }
+  if(inv){ settings.deletedIds[inv.id] = now; invoices = invoices.filter(r=>r.id!==inv.id); }
+  if(cx){ settings.deletedIds[cx.id] = now; cancelledDocs = cancelledDocs.filter(r=>r.id!==cx.id); }
+  if(activeRecord && ((pf && activeRecord.id===pf.id) || (inv && activeRecord.id===inv.id))) activeRecord = null;
+  saveProformasToStorage(); saveInvoicesToStorage(); saveCancelledToStorage(); saveSettingsToStorage();
+  renderAll();
 }
 function updateProdStatus(id, kind, value){
   const list = kind==='proforma' ? proformas : invoices;
